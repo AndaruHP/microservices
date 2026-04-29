@@ -1,0 +1,28 @@
+### Variables
+@baseUrl = http://localhost:8083
+
+### Health Check
+GET {{baseUrl}}/health
+
+### Create Order
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+
+{
+  "customer": "alice",
+  "item": "laptop",
+  "quantity": 1
+}
+
+### Create Another Order
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+
+{
+  "customer": "alice",
+  "item": "mouse",
+  "quantity": 2
+}
+
+### Get Orders by Customer
+GET {{baseUrl}}/api/orders/alice

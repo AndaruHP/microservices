@@ -1,0 +1,71 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "title": "Orders Created Total",
+      "type": "stat",
+      "targets": [
+        {"expr": "orders_created_total", "legendFormat": "Orders"}
+      ],
+      "fieldConfig": {
+        "defaults": {"unit": "short"}
+      }
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "title": "Current Orders",
+      "type": "gauge",
+      "targets": [
+        {"expr": "orders_current_total", "legendFormat": "Orders"}
+      ]
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "title": "Order Creation Duration",
+      "type": "timeseries",
+      "targets": [
+        {"expr": "histogram_quantile(0.95, rate(order_creation_duration_seconds_bucket[5m]))", "legendFormat": "p95"}
+      ]
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "title": "HTTP Request Rate",
+      "type": "timeseries",
+      "targets": [
+        {"expr": "rate(http_requests_total[1m])", "legendFormat": "{{method}} {{endpoint}} {{status}}"}
+      ]
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "title": "HTTP Request Duration (p95)",
+      "type": "timeseries",
+      "targets": [
+        {"expr": "histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m]))", "legendFormat": "{{method}} {{endpoint}}"}
+      ]
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "title": "Goroutines",
+      "type": "timeseries",
+      "targets": [
+        {"expr": "go_goroutines", "legendFormat": "Goroutines"}
+      ]
+    }
+  ],
+  "schemaVersion": 39,
+  "tags": ["go", "observability"],
+  "templating": {"list": []},
+  "time": {"from": "now-1h", "to": "now"},
+  "title": "Go Observability Dashboard",
+  "uid": "go-observability",
+  "version": 1
+}

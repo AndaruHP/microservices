@@ -1,0 +1,55 @@
+### Variables
+@host = http://localhost:8082
+
+### Health Check
+GET {{host}}/health
+Accept: application/json
+
+### Root
+GET {{host}}/
+Accept: application/json
+
+### Create Room
+POST {{host}}/rooms
+Content-Type: application/json
+
+{
+  "name": "general"
+}
+
+### Create Room - Tech
+POST {{host}}/rooms
+Content-Type: application/json
+
+{
+  "name": "tech"
+}
+
+### Create Room - Missing Name (400)
+POST {{host}}/rooms
+Content-Type: application/json
+
+{
+  "description": "no name here"
+}
+
+### List All Rooms
+GET {{host}}/rooms
+Accept: application/json
+
+### Delete Room
+DELETE {{host}}/rooms/tech
+Accept: application/json
+
+### Delete Non-existent Room (404)
+DELETE {{host}}/rooms/nonexistent
+Accept: application/json
+
+### WebSocket Connection
+# Use a WebSocket client to connect to:
+# ws://localhost:8082/ws
+#
+# Example messages:
+# {"type": "join", "room": "general", "user": "alice"}
+# {"type": "message", "room": "general", "user": "alice", "content": "Hello!"}
+# {"type": "leave", "room": "general", "user": "alice"}

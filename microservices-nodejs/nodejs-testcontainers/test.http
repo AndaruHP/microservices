@@ -1,0 +1,34 @@
+### Variables
+@baseUrl = http://localhost:8093
+
+### Create Product
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "name": "Wireless Mouse",
+  "price": 29.99,
+  "category": "electronics"
+}
+
+### Get Product by ID
+GET {{baseUrl}}/products/1
+
+### Update Product
+PUT {{baseUrl}}/products/1
+Content-Type: application/json
+
+{
+  "name": "Wireless Mouse Pro",
+  "price": 39.99
+}
+
+### Delete Product
+DELETE {{baseUrl}}/products/1
+
+### Run Instructions:
+# 1. Install dependencies: npm install
+# 2. Start the service: npm start
+# 3. Run integration tests: npm test
+#    (Tests spin up a PostgreSQL container automatically)
+# 4. Use this file to test endpoints manually

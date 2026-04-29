@@ -1,0 +1,276 @@
+### ============================================
+### Spring Boot Resilience4j - API Tests
+### ============================================
+###
+### HOW TO RUN:
+### 1. Start the app: mvn spring-boot:run
+### 2. Use IntelliJ IDEA or VS Code REST Client to execute requests below
+###
+### IntelliJ IDEA: Click the green play button next to each request
+### VS Code: Install "REST Client" extension, click "Send Request"
+### ============================================
+
+@baseUrl = http://localhost:8089
+@contentType = application/json
+
+### ============================================
+### 1. CIRCUIT BREAKER TEST
+### ============================================
+
+### 1.1 Test circuit breaker - Normal operation
+# First few calls should succeed (CLOSED state)
+# Circuit breaker monitors failures and opens after threshold
+POST {{baseUrl}}/resilience/circuit-breaker
+Content-Type: {{contentType}}
+
+{
+  "operation": "test",
+  "simulateFailure": false
+}
+
+### 1.2 Test circuit breaker - With failure simulation
+# Simulate a failure to test circuit breaker behavior
+# After enough failures, circuit opens (OPEN state)
+POST {{baseUrl}}/resilience/circuit-breaker
+Content-Type: {{contentType}}
+
+{
+  "operation": "test",
+  "simulateFailure": true
+}
+
+### 1.3 Circuit breaker rapid calls
+# Send multiple calls quickly to trigger state change
+# Watch for: CLOSED -> OPEN -> HALF_OPEN -> CLOSED
+
+# POST {{baseUrl}}/resilience/circuit-breaker
+# Content-Type: {{contentType}}
+#
+# {
+#   "operation": "stress-test",
+#   "simulateFailure": false
+# }
+
+### ============================================
+### 2. BULKHEAD TEST
+### ============================================
+
+### 2.1 Test bulkhead - Normal request
+# Bulkhead limits concurrent executions
+# Excess requests are rejected or queued based on config
+POST {{baseUrl}}/resilience/bulkhead
+Content-Type: {{contentType}}
+
+{
+  "operation": "bulkhead-test",
+  "delay": 100
+}
+
+### 2.2 Test bulkhead - Long running operation
+# This holds a bulkhead slot longer, testing capacity limits
+POST {{baseUrl}}/resilience/bulkhead
+Content-Type: {{contentType}}
+
+{
+  "operation": "long-running",
+  "delay": 5000
+}
+
+### 2.3 Test bulkhead - Quick operation
+# Fast operation that should complete quickly
+POST {{baseUrl}}/resilience/bulkhead
+Content-Type: {{contentType}}
+
+{
+  "operation": "quick-task",
+  "delay": 50
+}
+
+### ============================================
+### 3. RATE LIMITER TEST
+### ============================================
+
+### 3.1 Test rate limiter - Normal request
+# Rate limiter controls requests per time window
+# Requests within limit succeed, excess are rejected
+POST {{baseUrl}}/resilience/rate-limiter
+Content-Type: {{contentType}}
+
+{
+  "operation": "rate-limit-test"
+}
+
+### 3.2 Rate limiter stress test
+# Send multiple rapid requests to exhaust rate limit
+# Later requests should be rejected (429 or fallback)
+
+# POST {{baseUrl}}/resilience/rate-limiter
+# Content-Type: {{contentType}}
+#
+# {
+#   "operation": "burst-1"
+# }
+
+# POST {{baseUrl}}/resilience/rate-limiter
+# Content-Type: {{contentType}}
+#
+# {
+#   "operation": "burst-2"
+# }
+
+# POST {{baseUrl}}/resilience/rate-limiter
+# Content-Type: {{contentType}}
+#
+# {
+#   "operation": "burst-3"
+# }
+
+### ============================================
+### 4. TIME LIMITER TEST
+### ============================================
+
+### 4.1 Test time limiter - Quick operation
+# Operations within timeout succeed normally
+POST {{baseUrl}}/resilience/time-limiter
+Content-Type: {{contentType}}
+
+{
+  "operation": "fast-operation",
+  "delay": 100
+}
+
+### 4.2 Test time limiter - Slow operation (should timeout)
+# Operations exceeding timeout are cancelled
+# Triggers fallback mechanism
+POST {{baseUrl}}/resilience/time-limiter
+Content-Type: {{contentType}}
+
+{
+  "operation": "slow-operation",
+  "delay": 10000
+}
+
+### 4.3 Test time limiter - Edge case
+# Operation right at the timeout boundary
+POST {{baseUrl}}/resilience/time-limiter
+Content-Type: {{contentType}}
+
+{
+  "operation": "boundary-operation",
+  "delay": 1000
+}
+
+### ============================================
+### 5. EXTERNAL SERVICE SIMULATION
+### ============================================
+
+### 5.1 Set external service to FAIL mode
+# Configure the simulated external service to return failures
+# Use this to test circuit breaker opening
+POST {{baseUrl}}/resilience/external-service/fail
+Content-Type: {{contentType}}
+
+{
+  "mode": "fail",
+  "reason": "Simulated external service failure"
+}
+
+### 5.2 Set external service to RECOVER mode
+# Configure the simulated external service to return success
+# Use this to test circuit breaker closing after recovery
+POST {{baseUrl}}/resilience/external-service/recover
+Content-Type: {{contentType}}
+
+{
+  "mode": "recover",
+  "reason": "External service recovered"
+}
+
+### 5.3 Get external service call count
+# Check how many times the external service has been called
+# Useful for verifying circuit breaker behavior (blocked calls)
+GET {{baseUrl}}/resilience/external-service/count
+Accept: {{contentType}}
+
+### ============================================
+### 6. DEMO FLOW - CIRCUIT BREAKER LIFECYCLE
+### ============================================
+### Run these in order to see the full circuit breaker lifecycle:
+### CLOSED -> OPEN -> HALF_OPEN -> CLOSED
+### ============================================
+
+### STEP 1: Set external service to fail mode
+# All subsequent calls to external-service will fail
+POST {{baseUrl}}/resilience/external-service/fail
+Content-Type: {{contentType}}
+
+{
+  "mode": "fail",
+  "reason": "Starting circuit breaker demo"
+}
+
+### STEP 2: Call external service multiple times (will fail)
+# Each call increments failure counter
+# After threshold, circuit breaker OPENS
+# Run this request 5-10 times to trigger OPEN state
+
+# POST {{baseUrl}}/resilience/external-service/fail
+# Content-Type: {{contentType}}
+#
+# {
+#   "mode": "call-and-fail"
+# }
+
+### STEP 3: Check call count
+# Verify how many calls were made
+GET {{baseUrl}}/resilience/external-service/count
+Accept: {{contentType}}
+
+### STEP 4: Set external service to recover mode
+# External service is now "fixed"
+POST {{baseUrl}}/resilience/external-service/recover
+Content-Type: {{contentType}}
+
+{
+  "mode": "recover",
+  "reason": "Service recovered, testing HALF_OPEN"
+}
+
+### STEP 5: Call while circuit is OPEN (should be blocked)
+# Circuit breaker is OPEN - calls are rejected immediately
+# No call reaches the external service
+# POST {{baseUrl}}/resilience/external-service/fail
+# Content-Type: {{contentType}}
+#
+# {
+#   "mode": "this-should-be-blocked"
+# }
+
+### STEP 6: Wait for half-open timeout, then call
+# After wait duration, circuit moves to HALF_OPEN
+# One test call is allowed through
+# If it succeeds, circuit CLOSES
+# POST {{baseUrl}}/resilience/external-service/fail
+# Content-Type: {{contentType}}
+#
+# {
+#   "mode": "half-open-test"
+# }
+
+### STEP 7: Verify circuit is CLOSED again
+# Check call count to confirm behavior
+GET {{baseUrl}}/resilience/external-service/count
+Accept: {{contentType}}
+
+### ============================================
+### 7. QUICK HEALTH CHECK
+### ============================================
+
+### 7.1 Actuator health check
+GET {{baseUrl}}/actuator/health
+
+### 7.2 Actuator info
+GET {{baseUrl}}/actuator/info
+
+### 7.3 Resilience4j metrics (if actuator enabled)
+GET {{baseUrl}}/actuator/prometheus

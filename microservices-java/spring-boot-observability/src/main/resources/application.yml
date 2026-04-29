@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: spring-boot-observability
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+      show-components: always
+    prometheus:
+      enabled: true
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+    tags:
+      application: ${spring.application.name}
+    distribution:
+      http:
+        server:
+          percentiles: [0.5, 0.95, 0.99]
+          sla: [10ms, 50ms, 100ms, 500ms]
+
+server:
+  port: 8091
+
+logging:
+  level:
+    com.example.observability: DEBUG

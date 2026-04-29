@@ -1,0 +1,156 @@
+### ============================================================
+### Spring Boot API Gateway - Test HTTP File
+### Compatible with IntelliJ IDEA HTTP Client & VS Code REST Client
+### ============================================================
+###
+### HOW TO RUN:
+### 1. Start the downstream services first:
+###    - Order Service  on port 8081
+###    - User Service   on port 8082
+###    - Product Service on port 8083
+### 2. Start the API Gateway (this project) on port 8080
+### 3. In IntelliJ: click the green run arrow next to each request
+###    In VS Code: install "REST Client" extension, then click "Send Request"
+### ============================================================
+
+@baseUrl = http://localhost:8080
+
+### ============================================================
+### ROUTE: Order Service (proxied to localhost:8081)
+### The gateway strips the first 2 path segments (/api/orders)
+### before forwarding to the downstream service.
+### ============================================================
+
+### Health check - Order Service via Gateway
+GET {{baseUrl}}/api/orders/actuator/health
+Accept: application/json
+
+### Get all orders via Gateway
+GET {{baseUrl}}/api/orders
+Accept: application/json
+
+### Get order by ID via Gateway
+GET {{baseUrl}}/api/orders/1
+Accept: application/json
+
+### Create a new order via Gateway
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+
+{
+  "customer": "John Doe",
+  "item": "Laptop",
+  "quantity": 1,
+  "totalAmount": 999.99
+}
+
+### Update an order via Gateway
+PUT {{baseUrl}}/api/orders/1
+Content-Type: application/json
+
+{
+  "customer": "John Doe",
+  "item": "Laptop Pro",
+  "quantity": 2,
+  "totalAmount": 1999.98
+}
+
+### Delete an order via Gateway
+DELETE {{baseUrl}}/api/orders/1
+
+### ============================================================
+### ROUTE: User Service (proxied to localhost:8082)
+### The gateway strips the first 2 path segments (/api/users)
+### before forwarding to the downstream service.
+### ============================================================
+
+### Health check - User Service via Gateway
+GET {{baseUrl}}/api/users/actuator/health
+Accept: application/json
+
+### Get all users via Gateway
+GET {{baseUrl}}/api/users
+Accept: application/json
+
+### Get user by ID via Gateway
+GET {{baseUrl}}/api/users/1
+Accept: application/json
+
+### Create a new user via Gateway
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "name": "Jane Smith",
+  "email": "jane.smith@example.com"
+}
+
+### Update a user via Gateway
+PUT {{baseUrl}}/api/users/1
+Content-Type: application/json
+
+{
+  "name": "Jane Doe",
+  "email": "jane.doe@example.com"
+}
+
+### Delete a user via Gateway
+DELETE {{baseUrl}}/api/users/1
+
+### ============================================================
+### ROUTE: Product Service (proxied to localhost:8083)
+### The gateway strips the first 2 path segments (/api/products)
+### before forwarding. It also prepends "[gateway] " to request bodies.
+### ============================================================
+
+### Health check - Product Service via Gateway
+GET {{baseUrl}}/api/products/actuator/health
+Accept: application/json
+
+### Get all products via Gateway
+GET {{baseUrl}}/api/products
+Accept: application/json
+
+### Get product by ID via Gateway
+GET {{baseUrl}}/api/products/1
+Accept: application/json
+
+### Create a new product via Gateway
+### Note: Gateway prepends "[gateway] " to the request body
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Wireless Mouse",
+  "price": 29.99,
+  "description": "Ergonomic wireless mouse"
+}
+
+### Update a product via Gateway
+PUT {{baseUrl}}/api/products/1
+Content-Type: application/json
+
+{
+  "name": "Wireless Mouse Pro",
+  "price": 49.99,
+  "description": "Premium ergonomic wireless mouse"
+}
+
+### Delete a product via Gateway
+DELETE {{baseUrl}}/api/products/1
+
+### ============================================================
+### GATEWAY FILTERS VERIFICATION
+### ============================================================
+
+### Verify rate limiting filter is active (send multiple rapid requests)
+GET {{baseUrl}}/api/orders
+Accept: application/json
+
+### Verify circuit breaker fallback endpoint
+GET {{baseUrl}}/fallback/orders
+Accept: application/json
+
+### Verify gateway adds custom headers (check response for X-Gateway-Version)
+GET {{baseUrl}}/api/orders/1
+Accept: application/json

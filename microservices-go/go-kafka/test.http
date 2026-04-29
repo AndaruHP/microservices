@@ -1,0 +1,43 @@
+### Variables
+@baseUrl = http://localhost:8080
+@contentType = application/json
+
+###
+### Run Instructions:
+### 1. Start Kafka: docker-compose up -d
+### 2. Wait for Kafka to be ready (approx 30s)
+### 3. Run the service: go run .
+### 4. Execute the requests below
+###
+
+### Create an order
+POST {{baseUrl}}/orders
+Content-Type: {{contentType}}
+
+{
+  "item": "laptop"
+}
+
+### Create another order
+POST {{baseUrl}}/orders
+Content-Type: {{contentType}}
+
+{
+  "item": "keyboard"
+}
+
+### Create a third order
+POST {{baseUrl}}/orders
+Content-Type: {{contentType}}
+
+{
+  "item": "mouse"
+}
+
+### Send invalid request (missing item)
+POST {{baseUrl}}/orders
+Content-Type: {{contentType}}
+
+{
+  "wrong_field": "test"
+}

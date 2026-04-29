@@ -1,0 +1,41 @@
+### ruby-resilience Test File
+### Run: ruby app.rb, then execute requests below
+
+@baseUrl = http://localhost:8089
+
+### Test circuit breaker (should succeed)
+POST {{baseUrl}}/resilience/circuit-breaker
+
+### Test bulkhead
+POST {{baseUrl}}/resilience/bulkhead
+
+### Test rate limiter
+POST {{baseUrl}}/resilience/rate-limiter
+
+### Test time limiter
+POST {{baseUrl}}/resilience/time-limiter
+
+### Set external service to fail mode
+POST {{baseUrl}}/resilience/external-service/fail
+
+### Check external service count
+GET {{baseUrl}}/resilience/external-service/count
+
+### Recover external service
+POST {{baseUrl}}/resilience/external-service/recover
+
+### Check external service count after recovery
+GET {{baseUrl}}/resilience/external-service/count
+
+### Rapid rate limit testing (send multiple)
+POST {{baseUrl}}/resilience/rate-limiter
+POST {{baseUrl}}/resilience/rate-limiter
+POST {{baseUrl}}/resilience/rate-limiter
+POST {{baseUrl}}/resilience/rate-limiter
+POST {{baseUrl}}/resilience/rate-limiter
+POST {{baseUrl}}/resilience/rate-limiter
+POST {{baseUrl}}/resilience/rate-limiter
+POST {{baseUrl}}/resilience/rate-limiter
+POST {{baseUrl}}/resilience/rate-limiter
+POST {{baseUrl}}/resilience/rate-limiter
+POST {{baseUrl}}/resilience/rate-limiter

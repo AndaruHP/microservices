@@ -1,0 +1,35 @@
+### Go Tracing Service
+### Port: 8092
+### Run: go run .
+### Jaeger UI: http://localhost:16686
+
+### Create Order (generates trace)
+POST http://localhost:8092/orders
+Content-Type: application/json
+
+{
+  "customer": "John Doe",
+  "product": "Widget A",
+  "quantity": 5
+}
+
+### Create Another Order
+POST http://localhost:8092/orders
+Content-Type: application/json
+
+{
+  "customer": "Jane Smith",
+  "product": "Widget B",
+  "quantity": 10
+}
+
+### Get Order by ID
+GET http://localhost:8092/orders/ord-1234567890
+
+### Get Non-existent Order (traces error)
+GET http://localhost:8092/orders/nonexistent
+
+### View Traces
+# Open Jaeger UI: http://localhost:16686
+# Select service "go-tracing" and click "Find Traces"
+# Click on any trace to see span details

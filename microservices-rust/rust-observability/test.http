@@ -1,0 +1,43 @@
+### rust-observability - Test HTTP
+### Run: `cargo run` then execute these requests
+
+@baseUrl = http://localhost:8091
+
+### Health Check
+GET {{baseUrl}}/health
+
+### Create Order
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "product": "Laptop Pro",
+  "quantity": 2,
+  "price": 1299.99
+}
+
+### Create Order 2
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "product": "Wireless Mouse",
+  "quantity": 5,
+  "price": 29.99
+}
+
+### Get Order by ID (replace with actual ID from create response)
+GET {{baseUrl}}/orders/YOUR_ORDER_ID_HERE
+
+### Get Order Count
+GET {{baseUrl}}/orders/count
+
+### Get Metrics (Prometheus format)
+GET {{baseUrl}}/metrics
+
+### Instructions:
+# 1. Run `cargo run` in the project directory
+# 2. Start monitoring stack: `docker compose up -d`
+# 3. Access Prometheus: http://localhost:9090
+# 4. Access Grafana: http://localhost:3000 (admin/admin)
+# 5. Import dashboard from grafana-dashboard.json

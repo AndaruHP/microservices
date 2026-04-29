@@ -1,0 +1,65 @@
+### go-reactive Test File
+### Prerequisites: docker-compose up -d (starts PostgreSQL on :5432)
+### Run: go run . (starts on :8090)
+
+### Create a user
+POST http://localhost:8090/users
+Content-Type: application/json
+
+{
+  "name": "Alice Johnson",
+  "email": "alice@example.com",
+  "age": 30
+}
+
+### Create another user
+POST http://localhost:8090/users
+Content-Type: application/json
+
+{
+  "name": "Bob Smith",
+  "email": "bob@example.com",
+  "age": 25
+}
+
+### Get user by ID (replace with actual ID)
+GET http://localhost:8090/users/1
+
+### Update user
+PUT http://localhost:8090/users/1
+Content-Type: application/json
+
+{
+  "name": "Alice Johnson-Smith",
+  "age": 31
+}
+
+### Get all users (search)
+GET http://localhost:8090/users/search?limit=10&offset=0
+
+### Search by name
+GET http://localhost:8090/users/search?name=Alice
+
+### Search by age range
+GET http://localhost:8090/users/search?min_age=20&max_age=35
+
+### Get user count
+GET http://localhost:8090/users/count
+
+### Stream users (SSE)
+GET http://localhost:8090/users/stream
+
+### Bulk create users
+POST http://localhost:8090/users/bulk
+Content-Type: application/json
+
+{
+  "users": [
+    {"name": "Charlie Brown", "email": "charlie@example.com", "age": 28},
+    {"name": "Diana Prince", "email": "diana@example.com", "age": 35},
+    {"name": "Eve Wilson", "email": "eve@example.com", "age": 22}
+  ]
+}
+
+### Delete user
+DELETE http://localhost:8090/users/1

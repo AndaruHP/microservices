@@ -1,0 +1,44 @@
+### Variables
+@baseUrl = http://localhost:8081
+@contentType = application/json
+
+###
+### Run Instructions:
+### 1. Start RabbitMQ: docker-compose up -d
+### 2. Wait for RabbitMQ to be ready (approx 15s)
+### 3. Run the service: go run .
+### 4. Execute the requests below
+### 5. Check RabbitMQ Management UI: http://localhost:15672 (guest/guest)
+###
+
+### Send a message
+POST {{baseUrl}}/messages
+Content-Type: {{contentType}}
+
+{
+  "content": "test order"
+}
+
+### Send another message
+POST {{baseUrl}}/messages
+Content-Type: {{contentType}}
+
+{
+  "content": "order #12345"
+}
+
+### Send a third message
+POST {{baseUrl}}/messages
+Content-Type: {{contentType}}
+
+{
+  "content": "order #67890"
+}
+
+### Send invalid request (missing content)
+POST {{baseUrl}}/messages
+Content-Type: {{contentType}}
+
+{
+  "wrong_field": "test"
+}

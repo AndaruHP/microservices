@@ -1,0 +1,56 @@
+### Python GraphQL Service - Test HTTP
+### Run: uvicorn main:app --port 8084
+### Base URL: http://localhost:8084
+
+@baseUrl = http://localhost:8084
+
+### Health Check
+GET {{baseUrl}}/health
+
+### Query: Get All Books
+POST {{baseUrl}}/graphql
+Content-Type: application/json
+
+{
+  "query": "{ books { id title authorName authorName price } }"
+}
+
+### Query: Get Single Book
+POST {{baseUrl}}/graphql
+Content-Type: application/json
+
+{
+  "query": "{ book(id: \"1\") { id title authorName price } }"
+}
+
+### Query: Get All Authors
+POST {{baseUrl}}/graphql
+Content-Type: application/json
+
+{
+  "query": "{ authors { id name country } }"
+}
+
+### Query: Get Books by Author (DataLoader)
+POST {{baseUrl}}/graphql
+Content-Type: application/json
+
+{
+  "query": "{ booksByAuthor(authorId: 1) { id title price } }"
+}
+
+### Mutation: Create Book
+POST {{baseUrl}}/graphql
+Content-Type: application/json
+
+{
+  "query": "mutation { createBook(input: { title: \"New Book\", authorId: 2, authorName: \"Jane Doe\", price: 19.99 }) { id title authorName price } }"
+}
+
+### Mutation: Delete Book
+POST {{baseUrl}}/graphql
+Content-Type: application/json
+
+{
+  "query": "mutation { deleteBook(id: \"4\") }"
+}

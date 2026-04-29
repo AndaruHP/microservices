@@ -1,0 +1,36 @@
+### Go Testcontainers Service
+### Port: 8093
+### Run: go run .
+### Tests: go test -v (uses Testcontainers automatically)
+
+### Create Product
+POST http://localhost:8093/products
+Content-Type: application/json
+
+{
+  "name": "Widget Pro",
+  "description": "A premium widget",
+  "price": 29.99,
+  "quantity": 100
+}
+
+### Get Product
+GET http://localhost:8093/products/1
+
+### Update Product
+PUT http://localhost:8093/products/1
+Content-Type: application/json
+
+{
+  "name": "Widget Pro Updated",
+  "description": "An updated premium widget",
+  "price": 39.99,
+  "quantity": 200
+}
+
+### Delete Product
+DELETE http://localhost:8093/products/1
+
+### Run Integration Tests
+# go test -v ./...
+# Tests automatically spin up PostgreSQL container

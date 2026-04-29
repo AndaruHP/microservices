@@ -1,0 +1,71 @@
+### ruby-reactive Test File
+### Run: docker-compose up -d, then ruby app.rb
+
+@baseUrl = http://localhost:8090
+
+### Create a user
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "Alice Johnson",
+  "email": "alice@example.com",
+  "age": 30
+}
+
+### Create another user
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "Bob Smith",
+  "email": "bob@example.com",
+  "age": 25
+}
+
+### Create third user
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "Charlie Brown",
+  "email": "charlie@example.com",
+  "age": 35
+}
+
+### Get all users
+GET {{baseUrl}}/users
+
+### Get user count
+GET {{baseUrl}}/users/count
+
+### Search users
+GET {{baseUrl}}/users/search?q=alice
+
+### Update user
+PUT {{baseUrl}}/users/1
+Content-Type: application/json
+
+{
+  "name": "Alice Updated",
+  "email": "alice.updated@example.com",
+  "age": 31
+}
+
+### Delete user
+DELETE {{baseUrl}}/users/2
+
+### Bulk create users
+POST {{baseUrl}}/users/bulk
+Content-Type: application/json
+
+{
+  "users": [
+    { "name": "User One", "email": "one@example.com", "age": 20 },
+    { "name": "User Two", "email": "two@example.com", "age": 22 },
+    { "name": "User Three", "email": "three@example.com", "age": 24 }
+  ]
+}
+
+### Stream users (NDJSON)
+GET {{baseUrl}}/users/stream

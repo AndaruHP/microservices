@@ -1,0 +1,59 @@
+### Ruby GraphQL API - Test File
+### Run: ruby app.rb
+### Then execute requests below in VS Code with REST Client extension
+
+@baseUrl = http://localhost:8084
+
+### Health Check
+GET {{baseUrl}}/
+
+### Get All Books
+POST {{baseUrl}}/graphql
+Content-Type: application/json
+
+{
+  "query": "{ books { id title isbn authorId author { name } } }"
+}
+
+### Get Single Book
+POST {{baseUrl}}/graphql
+Content-Type: application/json
+
+{
+  "query": "{ book(id: \"1\") { id title isbn author { name bio } } }"
+}
+
+### Get All Authors
+POST {{baseUrl}}/graphql
+Content-Type: application/json
+
+{
+  "query": "{ authors { id name bio books { title } } }"
+}
+
+### Create a Book
+POST {{baseUrl}}/graphql
+Content-Type: application/json
+
+{
+  "query": "mutation { createBook(title: \"Refactoring\", isbn: \"978-0134757599\", authorId: \"2\") { id title isbn author { name } } }"
+}
+
+### Delete a Book
+POST {{baseUrl}}/graphql
+Content-Type: application/json
+
+{
+  "query": "mutation { deleteBook(id: \"3\") { id title } }"
+}
+
+### Query with Variables
+POST {{baseUrl}}/graphql
+Content-Type: application/json
+
+{
+  "query": "query GetBook($id: ID!) { book(id: $id) { id title author { name } } }",
+  "variables": {
+    "id": "2"
+  }
+}

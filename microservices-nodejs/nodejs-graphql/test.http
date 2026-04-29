@@ -1,0 +1,51 @@
+### Variables
+@baseUrl = http://localhost:8084
+@graphql = {{baseUrl}}/graphql
+
+### Get All Books
+POST {{graphql}}
+Content-Type: application/json
+
+{
+  "query": "{ books { id title isbn authorId author { name bio } } }"
+}
+
+### Get Single Book
+POST {{graphql}}
+Content-Type: application/json
+
+{
+  "query": "{ book(id: \"1\") { id title isbn author { name } } }"
+}
+
+### Get All Authors
+POST {{graphql}}
+Content-Type: application/json
+
+{
+  "query": "{ authors { id name bio } }"
+}
+
+### Create Book
+POST {{graphql}}
+Content-Type: application/json
+
+{
+  "query": "mutation { createBook(title: \"Node.js Design Patterns\", isbn: \"978-1617295927\", authorId: 1) { id title isbn authorId } }"
+}
+
+### Delete Book
+POST {{graphql}}
+Content-Type: application/json
+
+{
+  "query": "mutation { deleteBook(id: \"4\") }"
+}
+
+### Complex Query - Books with Authors
+POST {{graphql}}
+Content-Type: application/json
+
+{
+  "query": "{ books { title isbn author { name bio } } }"
+}

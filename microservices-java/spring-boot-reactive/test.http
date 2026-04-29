@@ -1,0 +1,310 @@
+### ============================================
+### Spring Boot Reactive (WebFlux) - API Tests
+### ============================================
+###
+### HOW TO RUN:
+### 1. Start PostgreSQL: docker-compose up -d
+### 2. Run the app: mvn spring-boot:run
+### 3. Use IntelliJ IDEA or VS Code REST Client to execute requests below
+###
+### IntelliJ IDEA: Click the green play button next to each request
+### VS Code: Install "REST Client" extension, click "Send Request"
+### ============================================
+
+@baseUrl = http://localhost:8090
+@apiBaseUrl = http://localhost:8090/api
+@contentType = application/json
+@acceptType = application/json
+
+### ============================================
+### 1. USER CRUD OPERATIONS (Reactive)
+### ============================================
+
+### 1.1 CREATE a new user
+# Creates a user in the reactive PostgreSQL database
+# Returns the created user with generated ID
+POST {{baseUrl}}/users
+Content-Type: {{contentType}}
+Accept: {{acceptType}}
+
+{
+  "name": "Alice Johnson",
+  "email": "alice@example.com",
+  "age": 28
+}
+
+### 1.2 CREATE another user
+POST {{baseUrl}}/users
+Content-Type: {{contentType}}
+Accept: {{acceptType}}
+
+{
+  "name": "Bob Smith",
+  "email": "bob@example.com",
+  "age": 35
+}
+
+### 1.3 CREATE a third user
+POST {{baseUrl}}/users
+Content-Type: {{contentType}}
+Accept: {{acceptType}}
+
+{
+  "name": "Charlie Brown",
+  "email": "charlie@example.com",
+  "age": 22
+}
+
+### 1.4 GET user by ID
+# Retrieves a single user by their ID
+# Replace 1 with an actual ID from creation response
+GET {{baseUrl}}/users/1
+Accept: {{acceptType}}
+
+### 1.5 GET all users
+# Returns all users as a reactive Flux stream
+GET {{baseUrl}}/users
+Accept: {{acceptType}}
+
+### 1.6 UPDATE a user
+# Updates an existing user by ID
+# Only provided fields are updated (partial update)
+PUT {{baseUrl}}/users/1
+Content-Type: {{contentType}}
+Accept: {{acceptType}}
+
+{
+  "name": "Alice Johnson-Updated",
+  "email": "alice.new@example.com",
+  "age": 29
+}
+
+### 1.7 DELETE a user
+# Removes a user from the database by ID
+DELETE {{baseUrl}}/users/2
+
+### 1.8 GET all users after deletion
+# Verify the user was deleted
+GET {{baseUrl}}/users
+Accept: {{acceptType}}
+
+### ============================================
+### 2. SEARCH AND FILTER OPERATIONS
+### ============================================
+
+### 2.1 Search users by name pattern
+# Search for users whose name contains the given string
+GET {{baseUrl}}/users/search?name=Alice
+Accept: {{acceptType}}
+
+### 2.2 Search users by email pattern
+# Search for users whose email contains the given string
+GET {{baseUrl}}/users/search?email=@example.com
+Accept: {{acceptType}}
+
+### 2.3 Search with no results
+# Test search that returns empty result
+GET {{baseUrl}}/users/search?name=NonExistent
+Accept: {{acceptType}}
+
+### ============================================
+### 3. REACTIVE STREAM OPERATIONS
+### ============================================
+
+### 3.1 Stream all users (Server-Sent Events)
+# Returns users as a reactive SSE stream
+# Each user is sent as it's retrieved from the database
+# Use this to observe reactive streaming behavior
+GET {{baseUrl}}/users/stream
+Accept: text/event-stream
+
+### 3.2 Get total user count
+# Returns the count of all users in the database
+GET {{baseUrl}}/users/count
+Accept: {{acceptType}}
+
+### ============================================
+### 4. BULK OPERATIONS
+### ============================================
+
+### 4.1 Bulk create users
+# Creates multiple users in a single reactive batch operation
+# All users are saved reactively in a single transaction
+POST {{baseUrl}}/users/bulk
+Content-Type: {{contentType}}
+Accept: {{acceptType}}
+
+[
+  {
+    "name": "Diana Prince",
+    "email": "diana@example.com",
+    "age": 30
+  },
+  {
+    "name": "Eve Adams",
+    "email": "eve@example.com",
+    "age": 25
+  },
+  {
+    "name": "Frank Castle",
+    "email": "frank@example.com",
+    "age": 40
+  }
+]
+
+### 4.2 Verify bulk creation
+GET {{baseUrl}}/users
+Accept: {{acceptType}}
+
+### 4.3 Get count after bulk insert
+GET {{baseUrl}}/users/count
+Accept: {{acceptType}}
+
+### ============================================
+### 5. FUNCTIONAL ENDPOINTS (/api/users/*)
+### ============================================
+
+### 5.1 CREATE user via functional endpoint
+POST {{apiBaseUrl}}/users
+Content-Type: {{contentType}}
+Accept: {{acceptType}}
+
+{
+  "name": "Grace Hopper",
+  "email": "grace@example.com",
+  "age": 85
+}
+
+### 5.2 GET all users via functional endpoint
+GET {{apiBaseUrl}}/users
+Accept: {{acceptType}}
+
+### 5.3 GET user by ID via functional endpoint
+GET {{apiBaseUrl}}/users/1
+Accept: {{acceptType}}
+
+### 5.4 UPDATE user via functional endpoint
+PUT {{apiBaseUrl}}/users/1
+Content-Type: {{contentType}}
+Accept: {{acceptType}}
+
+{
+  "name": "Grace Hopper - Admiral",
+  "email": "grace.hopper@navy.mil",
+  "age": 85
+}
+
+### 5.5 DELETE user via functional endpoint
+DELETE {{apiBaseUrl}}/users/3
+
+### 5.6 Search via functional endpoint
+GET {{apiBaseUrl}}/users/search?name=Grace
+Accept: {{acceptType}}
+
+### ============================================
+### 6. EDGE CASES AND ERROR HANDLING
+### ============================================
+
+### 6.1 GET non-existent user
+# Should return 404 Not Found
+GET {{baseUrl}}/users/99999
+Accept: {{acceptType}}
+
+### 6.2 UPDATE non-existent user
+# Should return 404 Not Found
+PUT {{baseUrl}}/users/99999
+Content-Type: {{contentType}}
+Accept: {{acceptType}}
+
+{
+  "name": "Ghost User",
+  "email": "ghost@example.com",
+  "age": 0
+}
+
+### 6.3 DELETE non-existent user
+# Should return 404 Not Found
+DELETE {{baseUrl}}/users/99999
+
+### 6.4 CREATE user with missing fields
+# Test validation - may return 400 Bad Request
+POST {{baseUrl}}/users
+Content-Type: {{contentType}}
+Accept: {{acceptType}}
+
+{
+  "name": ""
+}
+
+### 6.5 CREATE user with invalid JSON
+# Test error handling for malformed requests
+POST {{baseUrl}}/users
+Content-Type: {{contentType}}
+Accept: {{acceptType}}
+
+{invalid json}
+
+### ============================================
+### 7. REACTIVE STRESS TEST
+### ============================================
+### Uncomment and run to test reactive concurrency
+### ============================================
+
+### 7.1 Concurrent user creation
+# Send multiple create requests simultaneously
+# Reactive stack handles these non-blockingly
+
+# POST {{baseUrl}}/users
+# Content-Type: {{contentType}}
+#
+# {
+#   "name": "Stress User 1",
+#   "email": "stress1@example.com",
+#   "age": 20
+# }
+
+# POST {{baseUrl}}/users
+# Content-Type: {{contentType}}
+#
+# {
+#   "name": "Stress User 2",
+#   "email": "stress2@example.com",
+#   "age": 21
+# }
+
+# POST {{baseUrl}}/users
+# Content-Type: {{contentType}}
+#
+# {
+#   "name": "Stress User 3",
+#   "email": "stress3@example.com",
+#   "age": 22
+# }
+
+### 7.2 Rapid read after write
+# Test eventual consistency in reactive pipeline
+
+# POST {{baseUrl}}/users
+# Content-Type: {{contentType}}
+#
+# {
+#   "name": "Fast User",
+#   "email": "fast@example.com",
+#   "age": 25
+# }
+
+# GET {{baseUrl}}/users
+# Accept: {{acceptType}}
+
+### ============================================
+### 8. QUICK HEALTH CHECK
+### ============================================
+
+### 8.1 Actuator health check
+GET {{baseUrl}}/actuator/health
+
+### 8.2 Actuator info
+GET {{baseUrl}}/actuator/info
+
+### 8.3 Reactive metrics (if enabled)
+GET {{baseUrl}}/actuator/prometheus

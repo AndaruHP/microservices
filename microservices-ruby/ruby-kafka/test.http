@@ -1,0 +1,38 @@
+### Variables
+@host = http://localhost:8080
+
+### Health Check
+GET {{host}}/health
+Accept: application/json
+
+### Root
+GET {{host}}/
+Accept: application/json
+
+### Create Order
+POST {{host}}/orders
+Content-Type: application/json
+
+{
+  "item": "laptop"
+}
+
+### Create Order - Phone
+POST {{host}}/orders
+Content-Type: application/json
+
+{
+  "item": "phone"
+}
+
+### Create Order - Missing Item (400)
+POST {{host}}/orders
+Content-Type: application/json
+
+{
+  "quantity": 5
+}
+
+### List All Orders
+GET {{host}}/orders
+Accept: application/json

@@ -1,0 +1,21 @@
+### Variables
+@baseUrl = http://localhost:8081
+
+### Health Check
+GET {{baseUrl}}/health
+
+### Create Message
+POST {{baseUrl}}/messages
+Content-Type: application/json
+
+{
+  "content": "test order"
+}
+
+### Create Another Message
+POST {{baseUrl}}/messages
+Content-Type: application/json
+
+{
+  "content": "another order"
+}

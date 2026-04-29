@@ -1,0 +1,54 @@
+### Go Multi-Service Gateway
+### Gateway Port: 8096
+### Order Service: 8094
+### Inventory Service: 8095
+### Run: go work sync && go run ./gateway
+
+### Add Product to Inventory
+POST http://localhost:8095/products
+Content-Type: application/json
+
+{
+  "name": "Widget Pro",
+  "price": 29.99,
+  "quantity": 100
+}
+
+### Get Product
+GET http://localhost:8095/products/prod-1
+
+### Update Product Quantity
+PUT http://localhost:8095/products/prod-1/quantity
+Content-Type: application/json
+
+{
+  "quantity": 200
+}
+
+### Create Order via Gateway
+POST http://localhost:8096/orders
+Content-Type: application/json
+
+{
+  "customer": "John Doe",
+  "product_id": "prod-1",
+  "quantity": 5
+}
+
+### Get Order via Gateway
+GET http://localhost:8096/orders/order-1
+
+### Gateway Health Check
+GET http://localhost:8096/health
+
+### Order Service Health
+GET http://localhost:8094/health
+
+### Inventory Service Health
+GET http://localhost:8095/health
+
+### Run all services
+# Terminal 1: go run ./order-service
+# Terminal 2: go run ./inventory-service
+# Terminal 3: go run ./gateway
+# Or: docker-compose up

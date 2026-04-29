@@ -1,0 +1,95 @@
+### Ruby API Gateway - Test File
+### Run: ruby app.rb
+### Then execute requests below in VS Code with REST Client extension
+### Note: Upstream services must be running for proxy to work
+
+@baseUrl = http://localhost:8080
+
+### Health Check
+GET {{baseUrl}}/
+
+### Gateway Info
+GET {{baseUrl}}/health
+
+### Get Orders
+GET {{baseUrl}}/api/orders
+
+### Get Single Order
+GET {{baseUrl}}/api/orders/1
+
+### Create Order
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+
+{
+  "product": "Widget",
+  "quantity": 5,
+  "customerId": "CUST-001"
+}
+
+### Update Order
+PUT {{baseUrl}}/api/orders/1
+Content-Type: application/json
+
+{
+  "status": "shipped"
+}
+
+### Delete Order
+DELETE {{baseUrl}}/api/orders/1
+
+### Get Users
+GET {{baseUrl}}/api/users
+
+### Get Single User
+GET {{baseUrl}}/api/users/1
+
+### Create User
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "john@example.com"
+}
+
+### Update User
+PUT {{baseUrl}}/api/users/1
+Content-Type: application/json
+
+{
+  "name": "John Updated"
+}
+
+### Delete User
+DELETE {{baseUrl}}/api/users/1
+
+### Get Products
+GET {{baseUrl}}/api/products
+
+### Get Single Product
+GET {{baseUrl}}/api/products/1
+
+### Create Product
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "name": "New Widget",
+  "price": 29.99,
+  "stock": 100
+}
+
+### Update Product
+PUT {{baseUrl}}/api/products/1
+Content-Type: application/json
+
+{
+  "price": 24.99
+}
+
+### Delete Product
+DELETE {{baseUrl}}/api/products/1
+
+### Unknown Route (404)
+GET {{baseUrl}}/api/unknown

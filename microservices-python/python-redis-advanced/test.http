@@ -1,0 +1,51 @@
+### Variables
+@baseUrl = http://localhost:8088
+@contentType = application/json
+
+### Store data
+POST {{baseUrl}}/data/mykey
+Content-Type: {{contentType}}
+
+{
+  "value": "hello redis"
+}
+
+### Retrieve data
+GET {{baseUrl}}/data/mykey
+
+### Delete data
+DELETE {{baseUrl}}/data/mykey
+
+### Send notification
+POST {{baseUrl}}/data/notify
+Content-Type: {{contentType}}
+
+{
+  "channel": "updates",
+  "message": {"text": "Hello subscribers!"}
+}
+
+### Check rate limit
+GET {{baseUrl}}/rate-limit/client-123
+
+### Acquire lock
+POST {{baseUrl}}/locks/acquire/resource-1
+Content-Type: {{contentType}}
+
+{
+  "ttl": 30
+}
+
+### Execute with lock (release)
+POST {{baseUrl}}/locks/execute/resource-1
+Content-Type: {{contentType}}
+
+{
+  "lock_id": "lock-id-from-acquire-response"
+}
+
+### Run instructions:
+# 1. docker compose up -d
+# 2. pip install -r requirements.txt
+# 3. uvicorn main:app --port 8088
+# 4. Send requests above using VS Code REST Client or similar tool

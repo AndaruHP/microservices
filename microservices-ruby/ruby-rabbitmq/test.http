@@ -1,0 +1,42 @@
+### Variables
+@host = http://localhost:8081
+
+### Health Check
+GET {{host}}/health
+Accept: application/json
+
+### Root
+GET {{host}}/
+Accept: application/json
+
+### Publish Message
+POST {{host}}/messages
+Content-Type: application/json
+
+{
+  "content": "test order"
+}
+
+### Publish Message - Another
+POST {{host}}/messages
+Content-Type: application/json
+
+{
+  "content": "order #12345"
+}
+
+### Publish Message - Missing Content (400)
+POST {{host}}/messages
+Content-Type: application/json
+
+{
+  "quantity": 3
+}
+
+### List All Messages
+GET {{host}}/messages
+Accept: application/json
+
+### Clear Messages
+DELETE {{host}}/messages
+Accept: application/json

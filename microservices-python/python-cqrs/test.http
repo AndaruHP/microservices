@@ -1,0 +1,36 @@
+### Variables
+@baseUrl = http://localhost:8087
+@contentType = application/json
+
+### Create a product
+POST {{baseUrl}}/products
+Content-Type: {{contentType}}
+
+{
+  "name": "Laptop",
+  "price": 999.99,
+  "quantity": 50
+}
+
+### Update a product (replace ID with response from above)
+PUT {{baseUrl}}/products/{product_id}
+Content-Type: {{contentType}}
+
+{
+  "price": 899.99,
+  "quantity": 45
+}
+
+### Delete a product (replace ID)
+DELETE {{baseUrl}}/products/{product_id}
+
+### Get a single product (replace ID)
+GET {{baseUrl}}/products/{product_id}
+
+### List all products
+GET {{baseUrl}}/products
+
+### Run instructions:
+# 1. pip install -r requirements.txt
+# 2. uvicorn main:app --port 8087
+# 3. Send requests above using VS Code REST Client or similar tool

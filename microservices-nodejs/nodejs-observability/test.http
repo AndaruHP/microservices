@@ -1,0 +1,33 @@
+### Variables
+@baseUrl = http://localhost:8091
+
+### Create Order
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "customerName": "John Doe",
+  "product": "Laptop",
+  "quantity": 1,
+  "price": 999.99
+}
+
+### Get Order by ID
+GET {{baseUrl}}/orders/1
+
+### Get Order Count
+GET {{baseUrl}}/orders/count
+
+### Health Check
+GET {{baseUrl}}/health
+
+### Prometheus Metrics
+GET {{baseUrl}}/metrics
+
+### Run Instructions:
+# 1. Start the service: npm start
+# 2. Start monitoring stack: npm run docker:up
+# 3. Access Prometheus: http://localhost:9090
+# 4. Access Grafana: http://localhost:3000 (admin/admin)
+# 5. Import grafana-dashboard.json into Grafana
+# 6. Use this file to test all endpoints

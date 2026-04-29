@@ -1,0 +1,42 @@
+### Go GraphQL API Tests
+### Run: go run . (server starts on :8084)
+
+### List all books
+POST http://localhost:8084/graphql
+Content-Type: application/json
+
+{
+  "query": "{ books { id title isbn author { id name } } }"
+}
+
+### Get a single book
+POST http://localhost:8084/graphql
+Content-Type: application/json
+
+{
+  "query": "{ book(id: \"1\") { id title isbn author { name } } }"
+}
+
+### List all authors
+POST http://localhost:8084/graphql
+Content-Type: application/json
+
+{
+  "query": "{ authors { id name } }"
+}
+
+### Create a new book
+POST http://localhost:8084/graphql
+Content-Type: application/json
+
+{
+  "query": "mutation { createBook(title: \"Dune\", isbn: \"978-0441172719\", authorId: \"1\") { id title isbn author { name } } }"
+}
+
+### Delete a book
+POST http://localhost:8084/graphql
+Content-Type: application/json
+
+{
+  "query": "mutation { deleteBook(id: \"3\") }"
+}

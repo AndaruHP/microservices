@@ -1,0 +1,78 @@
+### ============================================================
+### Spring Boot Saga Orchestrator - Test HTTP File
+### Compatible with IntelliJ IDEA HTTP Client & VS Code REST Client
+### ============================================================
+###
+### HOW TO RUN:
+### 1. Start infrastructure with Docker Compose:
+###    docker-compose up -d
+###    (This starts PostgreSQL on port 5432 and Kafka on port 9092)
+### 2. Start the Saga application on port 8086
+### 3. In IntelliJ: click the green run arrow next to each request
+###    In VS Code: install "REST Client" extension, then click "Send Request"
+### ============================================================
+
+@baseUrl = http://localhost:8086
+
+### ============================================================
+### ORDER ENDPOINTS
+### Implements the Saga pattern for distributed transaction
+### management across microservices.
+### ============================================================
+
+### Create a new order
+### This triggers the saga orchestration:
+### 1. Order created (PENDING)
+### 2. Inventory reserved
+### 3. Payment processed
+### 4. Order confirmed or rolled back on failure
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "customer": "John Doe",
+  "item": "Laptop",
+  "quantity": 1,
+  "totalAmount": "999.99"
+}
+
+### Create another order with different parameters
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "customer": "Jane Smith",
+  "item": "Wireless Mouse",
+  "quantity": 5,
+  "totalAmount": "149.95"
+}
+
+### Create order with minimal fields (uses defaults: quantity=1, totalAmount=100)
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "customer": "Bob Wilson",
+  "item": "Keyboard"
+}
+
+### Get order by ID
+### Replace the order ID with one returned from the create request above
+GET {{baseUrl}}/orders/{{orderId}}
+Accept: application/json
+
+### Get order - example with a specific ID
+GET {{baseUrl}}/orders/1
+Accept: application/json
+
+### ============================================================
+### HEALTH & ACTUATOR ENDPOINTS
+### ============================================================
+
+### Application health check
+GET {{baseUrl}}/actuator/health
+Accept: application/json
+
+### Application info
+GET {{baseUrl}}/actuator/info
+Accept: application/json

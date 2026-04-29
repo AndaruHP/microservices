@@ -1,0 +1,98 @@
+### ============================================
+### Spring Boot SSE Service - API Tests
+### ============================================
+###
+### Prerequisites:
+ ###   1. Run the application: mvn spring-boot:run
+###
+### Port:
+###   - SSE Service: http://localhost:8085
+###
+### SSE Testing Notes:
+###   - SSE (Server-Sent Events) creates a persistent connection
+###   - IDE HTTP clients may not handle streaming well
+###   - For best results, use curl or a browser:
+###
+###   curl examples:
+###     # Stream all events:
+###     curl -N http://localhost:8085/stream/events
+###
+###     # Stream filtered events (e.g., "trade" type):
+###     curl -N http://localhost:8085/stream/events/trade
+###
+###     # Or use a browser to view raw SSE stream
+### ============================================
+
+@baseUrl = http://localhost:8085
+
+### ============================================
+### SSE Streaming Endpoints
+### ============================================
+
+### Subscribe to ALL real-time events (SSE stream)
+### This opens a persistent connection. Events will arrive
+### as they are published. Press Ctrl+C or cancel to stop.
+###
+### NOTE: IDE HTTP clients may buffer or timeout.
+### For reliable testing, use: curl -N {{baseUrl}}/stream/events
+GET {{baseUrl}}/stream/events
+Accept: text/event-stream
+
+### ============================================
+
+### Subscribe to filtered events by type (SSE stream)
+### Replace "trade" with your event type (e.g., "order", "alert")
+### Only events matching this type will be sent.
+###
+### NOTE: IDE HTTP clients may buffer or timeout.
+### For reliable testing, use: curl -N {{baseUrl}}/stream/events/trade
+GET {{baseUrl}}/stream/events/trade
+Accept: text/event-stream
+
+### ============================================
+
+### Subscribe to a different event type
+GET {{baseUrl}}/stream/events/order
+Accept: text/event-stream
+
+### ============================================
+### Regular REST Endpoints
+### ============================================
+
+### Get all events (snapshot - not streaming)
+### Returns the current list of events as JSON
+GET {{baseUrl}}/events
+Accept: application/json
+
+### ============================================
+
+### Get the total count of events
+### Returns a simple count of events processed
+GET {{baseUrl}}/events/count
+Accept: application/json
+
+### ============================================
+### cURL Commands for SSE Testing
+### ============================================
+###
+### These commands must be run in a terminal.
+### They demonstrate proper SSE stream handling.
+### ============================================
+
+### Stream all events using curl
+### The -N flag disables buffering for real-time output
+### Run in terminal:
+# curl -N -H "Accept: text/event-stream" {{baseUrl}}/stream/events
+
+### Stream filtered events using curl
+### Run in terminal:
+# curl -N -H "Accept: text/event-stream" {{baseUrl}}/stream/events/trade
+
+### Stream with verbose output to see SSE headers
+# curl -N -v -H "Accept: text/event-stream" {{baseUrl}}/stream/events
+
+### Get events snapshot (non-streaming)
+# curl {{baseUrl}}/events
+
+### Get event count
+# curl {{baseUrl}}/events/count

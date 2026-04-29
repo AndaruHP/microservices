@@ -1,0 +1,34 @@
+### rust-tracing - Test HTTP
+### Run: `cargo run` then execute these requests
+
+@baseUrl = http://localhost:8092
+
+### Create Order
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "product": "Mechanical Keyboard",
+  "quantity": 1,
+  "price": 159.99
+}
+
+### Create Order 2
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "product": "USB-C Hub",
+  "quantity": 3,
+  "price": 49.99
+}
+
+### Get Order by ID (replace with actual ID from create response)
+GET {{baseUrl}}/orders/YOUR_ORDER_ID_HERE
+
+### Instructions:
+# 1. Run `cargo run` in the project directory
+# 2. Start Jaeger: `docker compose up -d`
+# 3. Access Jaeger UI: http://localhost:16686
+# 4. Select service "rust-tracing" and search for traces
+# 5. Each request creates a span with structured attributes

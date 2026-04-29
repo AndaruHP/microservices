@@ -1,0 +1,29 @@
+### Variables
+@host = http://localhost:8080
+
+### Create an order
+POST {{host}}/orders
+Content-Type: application/json
+
+{
+  "item": "laptop",
+  "quantity": 2,
+  "customer": "alice"
+}
+
+### Create another order
+POST {{host}}/orders
+Content-Type: application/json
+
+{
+  "item": "keyboard"
+}
+
+### Health check
+GET {{host}}/health
+
+### Run instructions:
+### 1. Start Kafka: docker-compose up -d
+### 2. Install deps: npm install
+### 3. Start service: npm start
+### 4. Run this file in VS Code with REST Client extension

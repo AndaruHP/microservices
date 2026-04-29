@@ -1,0 +1,56 @@
+### nodejs-reactive - Reactive Patterns
+### Base URL
+@baseUrl = http://localhost:8090
+
+### Create a user
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "age": 30
+}
+
+### Get all users
+GET {{baseUrl}}/users
+
+### Update user (replace with actual ID)
+PUT {{baseUrl}}/users/1
+Content-Type: application/json
+
+{
+  "name": "John Updated",
+  "email": "john.updated@example.com",
+  "age": 31
+}
+
+### Delete user (replace with actual ID)
+DELETE {{baseUrl}}/users/1
+
+### Search users
+GET {{baseUrl}}/users/search?q=john
+
+### Stream users (NDJSON)
+GET {{baseUrl}}/users/stream
+
+### Get user count
+GET {{baseUrl}}/users/count
+
+### Bulk create users
+POST {{baseUrl}}/users/bulk
+Content-Type: application/json
+
+{
+  "users": [
+    {"name": "Alice", "email": "alice@example.com", "age": 25},
+    {"name": "Bob", "email": "bob@example.com", "age": 28},
+    {"name": "Charlie", "email": "charlie@example.com", "age": 35}
+  ]
+}
+
+### Run instructions:
+### 1. docker-compose up -d
+### 2. npm install
+### 3. npm start
+### 4. Execute each request above

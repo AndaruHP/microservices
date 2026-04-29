@@ -1,0 +1,100 @@
+### ============================================
+### Spring Boot gRPC Service - API Tests
+### ============================================
+###
+### Prerequisites:
+###   1. Start dependencies: docker-compose up -d
+###   2. Run the application: mvn spring-boot:run
+###   3. For gRPC tests, install grpcurl:
+###      - Windows (Scoop): scoop install grpcurl
+###      - Windows (Chocolatey): choco install grpcurl
+###      - macOS: brew install grpcurl
+###      - Linux: apt-get install grpcurl (or build from source)
+###
+### Ports:
+###   - REST Gateway: http://localhost:8083
+###   - gRPC Service:   localhost:9090
+### ============================================
+
+@baseUrl = http://localhost:8083
+@grpcHost = localhost
+@grpcPort = 9090
+
+### ============================================
+### REST API Endpoints
+### ============================================
+
+### Create a new order via REST API
+### Sends an order request to the gRPC service through the REST gateway
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+
+{
+  "customerId": "CUST-001",
+  "productName": "Laptop Pro 15",
+  "quantity": 2,
+  "unitPrice": 1299.99
+}
+
+### ============================================
+
+### Create another order (different customer)
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+
+{
+  "customerId": "CUST-002",
+  "productName": "Wireless Mouse",
+  "quantity": 5,
+  "unitPrice": 29.99
+}
+
+### ============================================
+
+### Get all orders for a specific customer
+### Retrieves order history for the given customer ID
+GET {{baseUrl}}/api/orders/CUST-001
+Accept: application/json
+
+### ============================================
+
+### Get orders for second customer
+GET {{baseUrl}}/api/orders/CUST-002
+Accept: application/json
+
+### ============================================
+### gRPC Endpoints (using grpcurl)
+### ============================================
+###
+### These are curl-style commands to run in your terminal.
+### They are NOT HTTP requests and cannot be executed by
+### IDE HTTP clients. Copy and paste into a terminal.
+###
+### The gRPC service uses protocol buffers, so you need
+### grpcurl or a gRPC client to interact with it directly.
+### ============================================
+
+### List all available gRPC services
+### Run in terminal:
+# grpcurl -plaintext {{grpcHost}}:{{grpcPort}} list
+
+### Get the proto definition of a service
+### Run in terminal (replace with actual service name):
+# grpcurl -plaintext {{grpcHost}}:{{grpcPort}} list <package>.<Service>
+
+### Create an order via gRPC directly
+### Run in terminal:
+# grpcurl -plaintext \
+#   -d '{
+#     "customerId": "CUST-001",
+#     "productName": "Laptop Pro 15",
+#     "quantity": 2,
+#     "unitPrice": "1299.99"
+#   }' \
+#   {{grpcHost}}:{{grpcPort}} <package>.OrderService/CreateOrder
+
+### Get orders by customer via gRPC directly
+### Run in terminal:
+# grpcurl -plaintext \
+#   -d '{"customerId": "CUST-001"}' \
+#   {{grpcHost}}:{{grpcPort}} <package>.OrderService/GetOrdersByCustomer

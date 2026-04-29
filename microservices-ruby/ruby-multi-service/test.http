@@ -1,0 +1,77 @@
+### Variables
+@gatewayUrl = http://localhost:8096
+@orderServiceUrl = http://localhost:8094
+@inventoryServiceUrl = http://localhost:8095
+
+### === Gateway Endpoints (port 8096) ===
+
+### Place order through gateway
+POST {{gatewayUrl}}/orders
+Content-Type: application/json
+
+{
+  "customer": "Alice",
+  "product": "Laptop",
+  "quantity": 2
+}
+
+### Get order through gateway
+GET {{gatewayUrl}}/orders/1
+
+### Get inventory through gateway
+GET {{gatewayUrl}}/inventory
+
+### Gateway health check
+GET {{gatewayUrl}}/health
+
+### === Order Service Endpoints (port 8094) ===
+
+### Create order directly
+POST {{orderServiceUrl}}/orders
+Content-Type: application/json
+
+{
+  "customer": "Bob",
+  "product": "Keyboard",
+  "quantity": 5
+}
+
+### Get order directly
+GET {{orderServiceUrl}}/orders/1
+
+### Order service health
+GET {{orderServiceUrl}}/health
+
+### === Inventory Service Endpoints (port 8095) ===
+
+### Add inventory item
+POST {{inventoryServiceUrl}}/inventory
+Content-Type: application/json
+
+{
+  "product": "Laptop",
+  "quantity": 100,
+  "warehouse": "warehouse-A"
+}
+
+### Get inventory item
+GET {{inventoryServiceUrl}}/inventory/1
+
+### Update inventory
+PUT {{inventoryServiceUrl}}/inventory/1
+Content-Type: application/json
+
+{
+  "quantity": 98,
+  "warehouse": "warehouse-B"
+}
+
+### List all inventory
+GET {{inventoryServiceUrl}}/inventory
+
+### Inventory health
+GET {{inventoryServiceUrl}}/health
+
+### === Docker Compose ===
+### docker-compose up -d
+### All services start: order(8094), inventory(8095), gateway(8096)

@@ -1,0 +1,49 @@
+### Python API Gateway - Test HTTP
+### Run: uvicorn main:app --port 8080
+### Base URL: http://localhost:8080
+
+@baseUrl = http://localhost:8080
+
+### Health Check
+GET {{baseUrl}}/health
+
+### List Backend Services
+GET {{baseUrl}}/services
+
+### Proxy: Orders (routes to http://localhost:8081)
+GET {{baseUrl}}/api/orders
+
+### Proxy: Create Order
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+
+{
+  "product": "Widget",
+  "quantity": 5,
+  "customer": "john@example.com"
+}
+
+### Proxy: Users (routes to http://localhost:8082)
+GET {{baseUrl}}/api/users
+
+### Proxy: Create User
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "john@example.com"
+}
+
+### Proxy: Products (routes to http://localhost:8083)
+GET {{baseUrl}}/api/products
+
+### Proxy: Create Product
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Widget",
+  "price": 9.99,
+  "stock": 100
+}

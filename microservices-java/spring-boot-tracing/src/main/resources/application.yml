@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: spring-boot-tracing
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  tracing:
+    sampling:
+      probability: 1.0
+
+server:
+  port: 8092
+
+logging:
+  level:
+    com.example.tracing: DEBUG
+
+otel:
+  tracer:
+    provider: jaeger
+  exporter:
+    jaeger:
+      endpoint: http://localhost:14268/api/traces
+  service:
+    name: ${spring.application.name}
+  traces:
+    sampler: always_on

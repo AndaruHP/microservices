@@ -1,0 +1,193 @@
+### ============================================
+### Spring Boot Redis Advanced - API Tests
+### ============================================
+###
+### HOW TO RUN:
+### 1. Start Redis: docker-compose up -d
+### 2. Run the app: mvn spring-boot:run
+### 3. Use IntelliJ IDEA or VS Code REST Client to execute requests below
+###
+### IntelliJ IDEA: Click the green play button next to each request
+### VS Code: Install "REST Client" extension, click "Send Request"
+### ============================================
+
+@baseUrl = http://localhost:8088
+@contentType = application/json
+@clientId = client-001
+@lockKey = my-resource-lock
+
+### ============================================
+### 1. DATA OPERATIONS (StringRedisTemplate)
+### ============================================
+
+### 1.1 SET data - Store a value in Redis by key
+# Stores a string value associated with the given key in Redis
+POST {{baseUrl}}/data/user:1001
+Content-Type: {{contentType}}
+
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "role": "admin"
+}
+
+### 1.2 GET data - Retrieve a value from Redis by key
+# Fetches the stored value associated with the given key
+GET {{baseUrl}}/data/user:1001
+Accept: {{contentType}}
+
+### 1.3 SET another data entry
+# Store a different type of data with a session key
+POST {{baseUrl}}/data:session:abc123
+Content-Type: {{contentType}}
+
+{
+  "token": "eyJhbGciOiJIUzI1NiJ9",
+  "userId": 1001,
+  "expiresAt": "2025-12-31T23:59:59"
+}
+
+### 1.4 GET the session data
+# Retrieve the session data we just stored
+GET {{baseUrl}}/data:session:abc123
+Accept: {{contentType}}
+
+### 1.5 DELETE data - Remove a value from Redis by key
+# Deletes the entry associated with the given key
+DELETE {{baseUrl}}/data/user:1001
+
+### 1.6 GET deleted data - Should return null/empty
+# Verify the data was deleted
+GET {{baseUrl}}/data/user:1001
+Accept: {{contentType}}
+
+### ============================================
+### 2. PUB/SUB NOTIFICATION
+### ============================================
+
+### 2.1 Send a notification via Redis Pub/Sub
+# Publishes a message to the notification channel
+# Open another terminal and subscribe to see it, or check app logs
+POST {{baseUrl}}/data/notify
+Content-Type: {{contentType}}
+
+{
+  "channel": "notifications",
+  "message": "Hello from Redis Pub/Sub!",
+  "timestamp": "2025-01-15T10:30:00"
+}
+
+### 2.2 Send another notification
+# Test with a different payload structure
+POST {{baseUrl}}/data/notify
+Content-Type: {{contentType}}
+
+{
+  "channel": "alerts",
+  "message": "System load exceeded 90%",
+  "severity": "warning"
+}
+
+### ============================================
+### 3. RATE LIMITING (X-Client-Id Header)
+### ============================================
+
+### 3.1 Check rate limit status for client-001
+# Returns current rate limit counters for the specified client
+# The X-Client-Id header identifies which client to check
+GET {{baseUrl}}/rate-limit/client-001
+X-Client-Id: {{clientId}}
+Accept: {{contentType}}
+
+### 3.2 Check rate limit for a different client
+# Each client ID has its own rate limit bucket
+GET {{baseUrl}}/rate-limit/client-002
+X-Client-Id: client-002
+Accept: {{contentType}}
+
+### 3.3 Rate limit stress test - Rapid requests
+# Send multiple rapid requests to test rate limiting
+# The 429 responses indicate rate limit has been reached
+# Uncomment and run multiple times to trigger rate limiting
+
+# GET {{baseUrl}}/rate-limit/client-stress
+# X-Client-Id: client-stress
+
+# GET {{baseUrl}}/rate-limit/client-stress
+# X-Client-Id: client-stress
+
+# GET {{baseUrl}}/rate-limit/client-stress
+# X-Client-Id: client-stress
+
+# GET {{baseUrl}}/rate-limit/client-stress
+# X-Client-Id: client-stress
+
+# GET {{baseUrl}}/rate-limit/client-stress
+# X-Client-Id: client-stress
+
+### ============================================
+### 4. DISTRIBUTED LOCKS (Redisson)
+### ============================================
+
+### 4.1 Acquire a distributed lock
+# Acquires a Redisson distributed lock with the given key
+# Other services/instances will block when trying the same lock key
+POST {{baseUrl}}/locks/acquire/{{lockKey}}
+Content-Type: {{contentType}}
+
+{
+  "leaseTime": 30,
+  "unit": "SECONDS"
+}
+
+### 4.2 Acquire a different lock
+# Test with a different lock key for a different resource
+POST {{baseUrl}}/locks/acquire/inventory:update
+Content-Type: {{contentType}}
+
+{
+  "leaseTime": 60,
+  "unit": "SECONDS"
+}
+
+### 4.3 Execute code with a distributed lock
+# Acquires lock, executes the operation, then releases
+# Ensures only one instance processes this at a time
+POST {{baseUrl}}/locks/execute/{{lockKey}}
+Content-Type: {{contentType}}
+
+{
+  "operation": "updateUser",
+  "payload": {
+    "userId": 1001,
+    "field": "status",
+    "value": "active"
+  },
+  "leaseTime": 10
+}
+
+### 4.4 Execute with a different lock key
+# Process an order with distributed locking
+POST {{baseUrl}}/locks/execute/order:12345
+Content-Type: {{contentType}}
+
+{
+  "operation": "processOrder",
+  "payload": {
+    "orderId": 12345,
+    "action": "ship"
+  },
+  "leaseTime": 30
+}
+
+### ============================================
+### 5. QUICK HEALTH CHECK
+### ============================================
+
+### 5.1 Actuator health check (if enabled)
+# Verify the application is running
+GET {{baseUrl}}/actuator/health
+
+### 5.2 Actuator info (if enabled)
+# Get application metadata
+GET {{baseUrl}}/actuator/info

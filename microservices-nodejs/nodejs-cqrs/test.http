@@ -1,0 +1,40 @@
+### nodejs-cqrs - CQRS Pattern
+### Base URL
+@baseUrl = http://localhost:8087
+
+### Create a product
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "name": "Laptop",
+  "price": 999.99,
+  "quantity": 50
+}
+
+### Get all products
+GET {{baseUrl}}/products
+
+### Get product by ID (replace with actual ID from create response)
+GET {{baseUrl}}/products/PRODUCT_ID_HERE
+
+### Update product (replace with actual ID)
+PUT {{baseUrl}}/products/PRODUCT_ID_HERE
+Content-Type: application/json
+
+{
+  "name": "Gaming Laptop",
+  "price": 1299.99,
+  "quantity": 30
+}
+
+### Delete product (replace with actual ID)
+DELETE {{baseUrl}}/products/PRODUCT_ID_HERE
+
+### Get product history (replace with actual ID)
+GET {{baseUrl}}/products/PRODUCT_ID_HERE/history
+
+### Run instructions:
+### 1. npm install
+### 2. npm start
+### 3. Execute each request above in order

@@ -1,0 +1,71 @@
+### Variables
+@gatewayUrl = http://localhost:8096
+@orderServiceUrl = http://localhost:8094
+@inventoryServiceUrl = http://localhost:8095
+@productId = placeholder
+@orderId = placeholder
+
+### --- Inventory Service ---
+
+### Create Inventory Item
+POST {{inventoryServiceUrl}}/inventory/
+Content-Type: application/json
+
+{
+  "name": "Widget",
+  "stock": 100,
+  "price": 29.99
+}
+
+### Get Inventory Item
+GET {{inventoryServiceUrl}}/inventory/{{productId}}
+
+### List Inventory
+GET {{inventoryServiceUrl}}/inventory/
+
+### --- Order Service ---
+
+### Create Order
+POST {{orderServiceUrl}}/orders/
+Content-Type: application/json
+
+{
+  "product_id": "{{productId}}",
+  "quantity": 5,
+  "customer": "Alice"
+}
+
+### Get Order
+GET {{orderServiceUrl}}/orders/{{orderId}}
+
+### List Orders
+GET {{orderServiceUrl}}/orders/
+
+### --- Gateway ---
+
+### Gateway: Create Order
+POST {{gatewayUrl}}/gateway/orders
+Content-Type: application/json
+
+{
+  "product_id": "{{productId}}",
+  "quantity": 3,
+  "customer": "Bob"
+}
+
+### Gateway: Get Order
+GET {{gatewayUrl}}/gateway/orders/{{orderId}}
+
+### Gateway: List Inventory
+GET {{gatewayUrl}}/gateway/inventory/
+
+### Gateway: Health Check
+GET {{gatewayUrl}}/gateway/health
+
+### Run Instructions:
+# 1. pip install -r requirements.txt
+# 2. Start services:
+#    uvicorn order-service.main:app --host 0.0.0.0 --port 8094
+#    uvicorn inventory-service.main:app --host 0.0.0.0 --port 8095
+#    uvicorn gateway.main:app --host 0.0.0.0 --port 8096
+# 3. Or use Docker: docker compose up --build

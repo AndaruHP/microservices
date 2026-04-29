@@ -1,0 +1,45 @@
+### Variables
+@baseUrl = http://localhost:8082
+@contentType = application/json
+
+###
+### Run Instructions:
+### 1. Run the service: go run .
+### 2. Execute the REST requests below
+### 3. Connect via WebSocket using a client like wscat:
+###    wscat -c "ws://localhost:8082/ws?room=general&user_id=user1&username=Alice"
+###    wscat -c "ws://localhost:8082/ws?room=general&user_id=user2&username=Bob"
+###
+
+### Create a room
+POST {{baseUrl}}/rooms
+Content-Type: {{contentType}}
+
+{
+  "name": "engineering"
+}
+
+### Create another room
+POST {{baseUrl}}/rooms
+Content-Type: {{contentType}}
+
+{
+  "name": "design"
+}
+
+### List all rooms
+GET {{baseUrl}}/rooms
+
+### Delete a room
+DELETE {{baseUrl}}/rooms/design
+
+### Try to delete general room (should fail)
+DELETE {{baseUrl}}/rooms/general
+
+### Send invalid room request
+POST {{baseUrl}}/rooms
+Content-Type: {{contentType}}
+
+{
+  "wrong_field": "test"
+}

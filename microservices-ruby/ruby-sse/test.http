@@ -1,0 +1,39 @@
+### Ruby SSE API - Test File
+### Run: ruby app.rb
+### Then execute requests below in VS Code with REST Client extension
+
+@baseUrl = http://localhost:8085
+
+### Health Check
+GET {{baseUrl}}/
+
+### Stream All Events (SSE)
+GET {{baseUrl}}/stream/events
+
+### Stream Events by Type (SSE)
+GET {{baseUrl}}/stream/events/order
+
+### Stream Events with Type Filter (query param)
+GET {{baseUrl}}/stream/events?type=payment
+
+### Get Recent Events (HTTP)
+GET {{baseUrl}}/events
+
+### Get Recent Events with Limit
+GET {{baseUrl}}/events?limit=10
+
+### Get Event Count
+GET {{baseUrl}}/events/count
+
+### Publish Custom Event
+POST {{baseUrl}}/events/publish
+Content-Type: application/json
+
+{
+  "type": "order",
+  "payload": {
+    "orderId": "ORD-123",
+    "status": "created",
+    "amount": 99.99
+  }
+}

@@ -1,0 +1,16 @@
+source 'https://rubygems.org'
+
+gem 'sinatra'
+gem 'puma'
+gem 'rack'
+gem 'json'
+gem 'logger'
+gem 'zeitwerk'
+
+gem 'ruby-kafka', '~> 1.5'
+
+group :development, :test do
+  gem 'rspec', '~> 3.12'
+  gem 'rack-test', '~> 2.1'
+  gem 'simplecov', require: false
+end

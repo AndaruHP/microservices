@@ -1,0 +1,30 @@
+### rust-saga - Test HTTP File
+### Run: curl -X POST http://localhost:8086/orders -H "Content-Type: application/json" -d '{"customer_id":"cust-1","product_id":"prod-1","quantity":2,"total_price":59.98}'
+
+### 1. Create an order (triggers saga)
+POST http://localhost:8086/orders
+Content-Type: application/json
+
+{
+  "customer_id": "cust-123",
+  "product_id": "prod-456",
+  "quantity": 2,
+  "total_price": 59.98
+}
+
+### 2. Create an order with invalid amount (triggers compensation)
+POST http://localhost:8086/orders
+Content-Type: application/json
+
+{
+  "customer_id": "cust-123",
+  "product_id": "prod-456",
+  "quantity": -1,
+  "total_price": 0
+}
+
+### 3. Get order by ID
+GET http://localhost:8086/orders/{orderId}
+
+### 4. Get order - example with specific ID
+GET http://localhost:8086/orders/abc123

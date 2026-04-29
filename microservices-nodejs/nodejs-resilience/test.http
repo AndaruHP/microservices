@@ -1,0 +1,52 @@
+### nodejs-resilience - Resilience Patterns
+### Base URL
+@baseUrl = http://localhost:8089
+
+### Trigger circuit breaker
+POST {{baseUrl}}/resilience/circuit-breaker
+
+### Execute with bulkhead
+POST {{baseUrl}}/resilience/bulkhead
+Content-Type: application/json
+
+{
+  "delay": 1000
+}
+
+### Execute with rate limiter
+POST {{baseUrl}}/resilience/rate-limiter
+
+### Execute with time limiter
+POST {{baseUrl}}/resilience/time-limiter
+Content-Type: application/json
+
+{
+  "delay": 1000,
+  "timeout": 5000
+}
+
+### Set external service to fail mode
+POST {{baseUrl}}/resilience/external-service/fail
+
+### Call external service (will fail)
+POST {{baseUrl}}/resilience/circuit-breaker
+
+### Recover external service
+POST {{baseUrl}}/resilience/external-service/recover
+
+### Get external service call count
+GET {{baseUrl}}/resilience/external-service/count
+
+### Test retry pattern
+POST {{baseUrl}}/resilience/retry
+Content-Type: application/json
+
+{
+  "maxRetries": 3,
+  "delayMs": 500
+}
+
+### Run instructions:
+### 1. npm install
+### 2. npm start
+### 3. Execute each request above

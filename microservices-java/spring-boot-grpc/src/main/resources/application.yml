@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: spring-boot-grpc
+server:
+  port: 8083
+grpc:
+  server:
+    port: 9090
+  client:
+    port: 9090

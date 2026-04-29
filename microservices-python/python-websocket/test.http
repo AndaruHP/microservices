@@ -1,0 +1,27 @@
+### Variables
+@baseUrl = http://localhost:8082
+
+### Health Check
+GET {{baseUrl}}/health
+
+### Create Room
+POST {{baseUrl}}/rooms
+Content-Type: application/json
+
+{
+  "name": "general"
+}
+
+### Create Another Room
+POST {{baseUrl}}/rooms
+Content-Type: application/json
+
+{
+  "name": "random"
+}
+
+### List Rooms
+GET {{baseUrl}}/rooms
+
+### Delete Room
+DELETE {{baseUrl}}/rooms/random

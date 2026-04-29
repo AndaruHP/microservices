@@ -1,0 +1,20 @@
+### rust-sse - Test HTTP File
+### Run: curl -N http://localhost:8085/stream/events
+
+### 1. Stream all events (SSE)
+GET http://localhost:8085/stream/events
+
+### 2. Stream events by type: order
+GET http://localhost:8085/stream/events/order
+
+### 3. Stream events by type: payment
+GET http://localhost:8085/stream/events/payment
+
+### 4. Stream events by type: shipping
+GET http://localhost:8085/stream/events/shipping
+
+### 5. Event dashboard (open in browser)
+# GET http://localhost:8085/events
+
+### 6. Get subscriber count
+GET http://localhost:8085/events/count

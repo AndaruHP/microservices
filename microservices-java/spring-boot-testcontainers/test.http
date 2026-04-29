@@ -1,0 +1,72 @@
+### ============================================================
+### Spring Boot Testcontainers - API Test File
+### ============================================================
+### HOW TO RUN:
+### Option A - Integration Tests (recommended):
+###   mvn test
+###   This runs Testcontainer-based integration tests automatically
+###
+### Option B - Manual API Testing:
+### 1. Run the app: mvn spring-boot:run
+###    (Testcontainers will auto-start PostgreSQL & Redis)
+### 2. Use IntelliJ HTTP Client or VS Code REST Client
+###    - IntelliJ: Click the green play button next to each request
+###    - VS Code: Install "REST Client" extension, click "Send Request"
+### ============================================================
+
+@baseUrl = http://localhost:8093
+@contentType = application/json
+
+### ============================================================
+### PRODUCTS
+### ============================================================
+
+### Create a new product
+### Stores product in PostgreSQL via Testcontainer
+POST {{baseUrl}}/products
+Content-Type: {{contentType}}
+
+{
+  "name": "Wireless Mouse",
+  "price": 29.99,
+  "stock": 150,
+  "category": "Electronics"
+}
+
+### Get product by ID
+### Replace {id} with the ID returned from the POST above
+GET {{baseUrl}}/products/1
+Accept: {{contentType}}
+
+### Get all products
+GET {{baseUrl}}/products
+Accept: {{contentType}}
+
+### Update product stock
+### Replace {id} with an existing product ID
+PUT {{baseUrl}}/products/1/stock
+Content-Type: {{contentType}}
+
+{
+  "stock": 200
+}
+
+### Delete a product
+### Replace {id} with the ID of the product to delete
+DELETE {{baseUrl}}/products/1
+
+### ============================================================
+### TESTCONTAINERS VERIFICATION
+### ============================================================
+### To run the full Testcontainers integration test suite:
+###   mvn test
+###
+### This will:
+### 1. Auto-start PostgreSQL container
+### 2. Auto-start Redis container
+### 3. Run @SpringBootTest with real containers
+### 4. Verify CRUD operations against real databases
+### 5. Shut down containers automatically
+###
+### Watch the console output for container startup logs.
+### ============================================================

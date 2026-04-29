@@ -1,0 +1,54 @@
+### ============================================================
+### Spring Boot Tracing - API Test File
+### ============================================================
+### HOW TO RUN:
+### 1. Start Jaeger: docker-compose up -d
+###    - Jaeger UI: http://localhost:16686
+### 2. Run the app: mvn spring-boot:run
+### 3. Use IntelliJ HTTP Client or VS Code REST Client
+###    - IntelliJ: Click the green play button next to each request
+###    - VS Code: Install "REST Client" extension, click "Send Request"
+### 4. After making requests, check Jaeger UI:
+###    - Open http://localhost:16686
+###    - Select service "spring-boot-tracing" from the dropdown
+###    - Click "Find Traces" to see distributed traces
+### ============================================================
+
+@baseUrl = http://localhost:8092
+@contentType = application/json
+
+### ============================================================
+### ORDERS
+### ============================================================
+
+### Create a new order
+### This generates a trace that you can view in Jaeger
+POST {{baseUrl}}/orders
+Content-Type: {{contentType}}
+
+{
+  "productName": "Smartphone",
+  "quantity": 1,
+  "price": 699.99,
+  "customerName": "Jane Smith"
+}
+
+### Get order by ID
+### Replace {orderId} with the ID returned from the POST above
+### This also generates a trace span in Jaeger
+GET {{baseUrl}}/orders/1
+Accept: {{contentType}}
+
+### ============================================================
+### TRACING VERIFICATION
+### ============================================================
+### After making the requests above:
+### 1. Open Jaeger UI: http://localhost:16686
+### 2. Service dropdown: select "spring-boot-tracing"
+### 3. Click "Find Traces"
+### 4. Click on any trace to see:
+###    - Span names (controller, service, repository calls)
+###    - Duration of each operation
+###    - Tags and logs attached to spans
+### 5. Look for trace IDs in the response headers (if configured)
+### ============================================================

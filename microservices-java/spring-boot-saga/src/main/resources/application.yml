@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: spring-boot-saga
+  datasource:
+    url: jdbc:postgresql://localhost:5432/saga
+    username: saga
+    password: saga
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  kafka:
+    bootstrap-servers: localhost:9092
+server:
+  port: 8086
+logging:
+  level:
+    com.example.saga: DEBUG

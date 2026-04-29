@@ -1,0 +1,55 @@
+syntax = "proto3";
+
+package order;
+
+service OrderService {
+  rpc CreateOrder (CreateOrderRequest) returns (CreateOrderResponse);
+  rpc GetOrdersByCustomer (GetOrdersByCustomerRequest) returns (stream OrderResponse);
+  rpc BulkCreateOrders (stream CreateOrderRequest) returns (BulkCreateResponse);
+  rpc InteractiveOrders (stream InteractiveOrderRequest) returns (stream InteractiveOrderResponse);
+}
+
+message CreateOrderRequest {
+  string customer = 1;
+  string item = 2;
+  int32 quantity = 3;
+}
+
+message CreateOrderResponse {
+  string id = 1;
+  string customer = 2;
+  string item = 3;
+  int32 quantity = 4;
+  string status = 5;
+  string timestamp = 6;
+}
+
+message GetOrdersByCustomerRequest {
+  string customer = 1;
+}
+
+message OrderResponse {
+  string id = 1;
+  string customer = 2;
+  string item = 3;
+  int32 quantity = 4;
+  string status = 5;
+  string timestamp = 6;
+}
+
+message BulkCreateResponse {
+  int32 total_created = 1;
+  repeated string order_ids = 2;
+}
+
+message InteractiveOrderRequest {
+  oneof payload {
+    CreateOrderRequest create = 1;
+    string query = 2;
+  }
+}
+
+message InteractiveOrderResponse {
+  string message = 1;
+  repeated OrderResponse orders = 2;
+}

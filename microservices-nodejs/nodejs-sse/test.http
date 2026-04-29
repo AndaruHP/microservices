@@ -1,0 +1,20 @@
+### Variables
+@baseUrl = http://localhost:8085
+
+### Stream All Events (SSE)
+GET {{baseUrl}}/stream/events
+
+### Stream Events by Type - Orders
+GET {{baseUrl}}/stream/events/order
+
+### Stream Events by Type - Payments
+GET {{baseUrl}}/stream/events/payment
+
+### Stream Events by Type - Shipping
+GET {{baseUrl}}/stream/events/shipping
+
+### Get Recent Events (JSON)
+GET {{baseUrl}}/events
+
+### Get Event Count
+GET {{baseUrl}}/events/count

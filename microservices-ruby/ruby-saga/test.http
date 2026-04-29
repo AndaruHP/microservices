@@ -1,0 +1,28 @@
+### Ruby Saga API - Test File
+### Run: docker-compose up -d  (PostgreSQL + Kafka)
+### Then: ruby app.rb
+### Execute requests below in VS Code with REST Client extension
+
+@baseUrl = http://localhost:8086
+
+### Health Check
+GET {{baseUrl}}/
+
+### Create Order (triggers saga)
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "customer": "John Doe",
+  "items": [
+    { "product": "Widget A", "quantity": 2, "price": 29.99 },
+    { "product": "Widget B", "quantity": 1, "price": 49.99 }
+  ],
+  "total": 109.97
+}
+
+### Get Order by ID
+GET {{baseUrl}}/orders/YOUR_ORDER_ID
+
+### List All Orders
+GET {{baseUrl}}/orders

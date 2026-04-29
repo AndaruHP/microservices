@@ -1,0 +1,44 @@
+### Variables
+@baseUrl = http://localhost:8093
+
+### Create a product
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "name": "Laptop",
+  "price": 999.99,
+  "category": "electronics"
+}
+
+### Create another product
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "name": "Mouse",
+  "price": 29.99,
+  "category": "electronics"
+}
+
+### Get product by ID
+GET {{baseUrl}}/products/1
+
+### List all products
+GET {{baseUrl}}/products
+
+### Update a product
+PUT {{baseUrl}}/products/1
+Content-Type: application/json
+
+{
+  "name": "Gaming Laptop",
+  "price": 1499.99
+}
+
+### Delete a product
+DELETE {{baseUrl}}/products/2
+
+### Run integration tests
+### bundle exec rspec spec/product_spec.rb
+### Tests use Testcontainers to spin up PostgreSQL automatically

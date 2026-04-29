@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: order-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/orderdb
+    username: orderuser
+    password: orderpass
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+server:
+  port: 8094

@@ -1,0 +1,14 @@
+source "https://rubygems.org"
+
+gem "sinatra"
+gem "puma"
+gem "opentelemetry-sdk"
+gem "opentelemetry-exporter-jaeger"
+gem "opentelemetry-instrumentation-sinatra"
+gem "json"
+gem "webrick"
+
+group :test do
+  gem "rspec"
+  gem "rack-test"
+end

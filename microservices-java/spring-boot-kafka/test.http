@@ -1,0 +1,65 @@
+### ============================================================
+### Spring Boot + Kafka - API Test File
+### ============================================================
+### HOW TO RUN:
+### 1. Start infrastructure: docker-compose up -d
+###    (starts Zookeeper on :2181 and Kafka on :9092)
+### 2. Run the Spring Boot app: mvn spring-boot:run
+### 3. Use your IDE's HTTP Client to execute requests below
+###    - VS Code: Install "REST Client" extension, click "Send Request"
+###    - IntelliJ: Built-in HTTP Client, click the green play button
+### ============================================================
+
+@baseUrl = http://localhost:8080
+@contentType = application/json
+
+### ============================================================
+### Health Check
+### ============================================================
+
+# Verify the application is running
+GET {{baseUrl}}/actuator/health
+Accept: {{contentType}}
+
+### ============================================================
+### Orders API
+### ============================================================
+
+# Send an order message to Kafka topic
+# The message will be published to the "orders" topic and consumed asynchronously
+POST {{baseUrl}}/orders
+Content-Type: {{contentType}}
+
+{
+  "item": "laptop"
+}
+
+###
+
+# Send another order with a different item
+POST {{baseUrl}}/orders
+Content-Type: {{contentType}}
+
+{
+  "item": "smartphone"
+}
+
+###
+
+# Send a bulk order
+POST {{baseUrl}}/orders
+Content-Type: {{contentType}}
+
+{
+  "item": "monitor"
+}
+
+### ============================================================
+### Kafka Info (if actuator kafka-health-indicator is enabled)
+### ============================================================
+
+# Check Kafka broker connectivity
+GET {{baseUrl}}/actuator/health
+Accept: {{contentType}}
+
+###

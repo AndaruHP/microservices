@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.example.grpc.proto";
+option java_outer_classname = "OrderProto";
+
+package order;
+
+service OrderService {
+  rpc CreateOrder (CreateOrderRequest) returns (CreateOrderResponse);
+  rpc GetOrders (GetOrdersRequest) returns (stream Order);
+  rpc BulkCreateOrders (stream CreateOrderRequest) returns (BulkCreateResponse);
+  rpc Chat (stream ChatMessage) returns (stream ChatMessage);
+}
+
+message CreateOrderRequest {
+  string item = 1;
+  int32 quantity = 2;
+  string customer = 3;
+}
+
+message CreateOrderResponse {
+  string orderId = 1;
+  string status = 2;
+  int64 timestamp = 3;
+}
+
+message GetOrdersRequest {
+  string customer = 1;
+}
+
+message Order {
+  string orderId = 1;
+  string item = 2;
+  int32 quantity = 3;
+  string customer = 4;
+  string status = 5;
+  int64 timestamp = 6;
+}
+
+message BulkCreateResponse {
+  int32 totalCreated = 1;
+  repeated string orderIds = 2;
+}
+
+message ChatMessage {
+  string sender = 1;
+  string content = 2;
+  int64 timestamp = 3;
+}

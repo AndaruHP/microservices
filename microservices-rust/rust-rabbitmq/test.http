@@ -1,0 +1,19 @@
+### Variables
+@baseUrl = http://localhost:8081
+@contentType = application/json
+
+### Create a message
+POST {{baseUrl}}/messages
+Content-Type: {{contentType}}
+
+{
+  "content": "test order"
+}
+
+### Create another message
+POST {{baseUrl}}/messages
+Content-Type: {{contentType}}
+
+{
+  "content": "another order"
+}

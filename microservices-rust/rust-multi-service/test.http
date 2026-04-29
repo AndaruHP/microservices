@@ -1,0 +1,53 @@
+### rust-multi-service - Test HTTP
+### Run: `cargo run` in each service directory or `docker compose up`
+
+@gatewayUrl = http://localhost:8096
+@orderUrl = http://localhost:8094
+@inventoryUrl = http://localhost:8095
+
+### Gateway Status
+GET {{gatewayUrl}}/status
+
+### Add Inventory Item
+POST {{inventoryUrl}}/inventory
+Content-Type: application/json
+
+{
+  "name": "Laptop Pro 15",
+  "stock": 50,
+  "price": 1299.99
+}
+
+### Get Inventory Item (replace with actual ID)
+GET {{inventoryUrl}}/inventory/YOUR_INVENTORY_ID_HERE
+
+### Create Order (references inventory item)
+POST {{orderUrl}}/orders
+Content-Type: application/json
+
+{
+  "product_id": "YOUR_INVENTORY_ID_HERE",
+  "quantity": 2
+}
+
+### Get Order by ID
+GET {{orderUrl}}/orders/YOUR_ORDER_ID_HERE
+
+### Gateway: Create Order (proxied)
+POST {{gatewayUrl}}/orders
+Content-Type: application/json
+
+{
+  "product_id": "YOUR_INVENTORY_ID_HERE",
+  "quantity": 1
+}
+
+### Gateway: Get Order (proxied)
+GET {{gatewayUrl}}/orders/YOUR_ORDER_ID_HERE
+
+### Instructions:
+# 1. Start all services: `cargo run -p inventory-service` (port 8095)
+# 2. Then: `cargo run -p order-service` (port 8094)
+# 3. Then: `cargo run -p gateway` (port 8096)
+# 4. Or use Docker: `docker compose up --build`
+# 5. Add inventory items first, then create orders

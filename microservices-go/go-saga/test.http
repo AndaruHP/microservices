@@ -1,0 +1,14 @@
+### Go Saga API Tests
+### Run: docker compose up -d, then go run . (server starts on :8086)
+
+### Health check
+GET http://localhost:8086/health
+
+### Create an order (triggers saga)
+POST http://localhost:8086/orders
+Content-Type: application/json
+
+{"customer": "Alice", "amount": 99.99}
+
+### Get order status
+GET http://localhost:8086/orders/YOUR_ORDER_ID

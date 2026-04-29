@@ -1,0 +1,16 @@
+### Variables
+@baseUrl = http://localhost:8083
+@contentType = application/json
+
+### Create order (REST)
+POST {{baseUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "customer": "alice",
+  "item": "laptop",
+  "quantity": 1
+}
+
+### Get orders by customer (REST)
+GET {{baseUrl}}/api/orders/alice

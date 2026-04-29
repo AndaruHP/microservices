@@ -1,0 +1,65 @@
+### Variables
+@baseUrl = http://localhost:8090
+@contentType = application/json
+
+### Start PostgreSQL first: docker-compose up -d
+
+### Create User
+POST {{baseUrl}}/users
+Content-Type: {{contentType}}
+
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "age": 30
+}
+
+### Get User by ID
+@userId = {{create_user.response.body.data.id}}
+GET {{baseUrl}}/users/{{userId}}
+
+### Update User
+PUT {{baseUrl}}/users/{{userId}}
+Content-Type: {{contentType}}
+
+{
+  "name": "John Updated",
+  "age": 31
+}
+
+### Delete User
+DELETE {{baseUrl}}/users/{{userId}}
+
+### Search Users
+GET {{baseUrl}}/users/search?q=John
+
+### Stream All Users
+GET {{baseUrl}}/users/stream
+
+### Get User Count
+GET {{baseUrl}}/users/count
+
+### Bulk Create Users
+POST {{baseUrl}}/users/bulk
+Content-Type: {{contentType}}
+
+{
+  "users": [
+    {
+      "name": "Alice",
+      "email": "alice@example.com",
+      "age": 25
+    },
+    {
+      "name": "Bob",
+      "email": "bob@example.com",
+      "age": 28
+    }
+  ]
+}
+
+### Run Instructions
+# 1. Start PostgreSQL: docker-compose up -d
+# 2. Set DATABASE_URL env var (optional): $env:DATABASE_URL="postgres://postgres:postgres@localhost:5432/reactive_db"
+# 3. Start server: cargo run
+# 4. Execute requests above

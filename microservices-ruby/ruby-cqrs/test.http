@@ -1,0 +1,76 @@
+### ruby-cqrs Test File
+### Run: ruby app.rb, then execute requests below
+
+@baseUrl = http://localhost:8087
+
+### Create a product
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "Laptop",
+  "price": 999.99
+}
+
+### Create another product
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "id": 2,
+  "name": "Mouse",
+  "price": 29.99
+}
+
+### Get product by ID
+GET {{baseUrl}}/products/1
+
+### Get product not found
+GET {{baseUrl}}/products/999
+
+### List all products
+GET {{baseUrl}}/products
+
+### Update product name
+PUT {{baseUrl}}/products/1
+Content-Type: application/json
+
+{
+  "name": "Gaming Laptop"
+}
+
+### Update product price
+PUT {{baseUrl}}/products/1
+Content-Type: application/json
+
+{
+  "price": 1299.99
+}
+
+### Delete product
+DELETE {{baseUrl}}/products/2
+
+### Get product history (event sourcing)
+GET {{baseUrl}}/products/1/history
+
+### Get all events
+GET {{baseUrl}}/events
+
+### Try to create duplicate product
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "Duplicate",
+  "price": 100
+}
+
+### Try to create product with missing fields
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "id": 3
+}

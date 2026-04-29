@@ -1,0 +1,44 @@
+### Variables
+@baseUrl = http://localhost:8088
+@contentType = application/json
+
+### Start Redis first: docker-compose up -d
+
+### Store Data
+POST {{baseUrl}}/data/mykey
+Content-Type: {{contentType}}
+
+{
+  "key": "mykey",
+  "value": "hello world",
+  "ttl": 300
+}
+
+### Get Data
+GET {{baseUrl}}/data/mykey
+
+### Delete Data
+DELETE {{baseUrl}}/data/mykey
+
+### Send Notification (Pub/Sub)
+POST {{baseUrl}}/data/notify
+Content-Type: {{contentType}}
+
+{
+  "channel": "news",
+  "message": "Hello subscribers!"
+}
+
+### Check Rate Limit
+GET {{baseUrl}}/rate-limit/client_1
+
+### Acquire Distributed Lock
+POST {{baseUrl}}/locks/acquire/my_resource
+
+### Execute with Lock
+POST {{baseUrl}}/locks/execute/my_resource
+
+### Run Instructions
+# 1. Start Redis: docker-compose up -d
+# 2. Start server: cargo run
+# 3. Execute requests above

@@ -1,0 +1,33 @@
+### Variables
+@baseUrl = http://localhost:8092
+
+### Create an order
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "customer": "Alice",
+  "product": "Laptop",
+  "amount": 999.99
+}
+
+### Create another order
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "customer": "Bob",
+  "product": "Mouse",
+  "amount": 29.99
+}
+
+### Get order by ID
+GET {{baseUrl}}/orders/1
+
+### Get non-existent order
+GET {{baseUrl}}/orders/999
+
+### View traces in Jaeger UI
+### Open http://localhost:16686
+### Select service: ruby-tracing
+### Click "Find Traces"

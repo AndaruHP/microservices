@@ -1,0 +1,42 @@
+### Variables
+@baseUrl = http://localhost:8091
+
+### Create an order
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "customer": "Alice",
+  "product": "Laptop",
+  "amount": 999.99
+}
+
+### Create another order
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "customer": "Bob",
+  "product": "Keyboard",
+  "amount": 49.99
+}
+
+### Get order by ID
+GET {{baseUrl}}/orders/1
+
+### Get order count
+GET {{baseUrl}}/orders/count
+
+### Get health check
+GET {{baseUrl}}/health
+
+### Get Prometheus metrics
+GET {{baseUrl}}/metrics
+
+### Prometheus scrape endpoint (run from Prometheus)
+### GET http://localhost:9090/api/v1/query?query=up
+
+### Grafana dashboard
+### Open http://localhost:3000 (admin/admin)
+### Add Prometheus datasource: http://prometheus:9090
+### Import grafana-dashboard.json

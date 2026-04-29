@@ -1,0 +1,36 @@
+### go-redis-advanced Test File
+### Prerequisites: docker-compose up -d (starts Redis on :6379)
+### Run: go run . (starts on :8088)
+
+### Set data with TTL
+POST http://localhost:8088/data/user:1
+Content-Type: application/json
+
+{
+  "value": {"name": "John", "email": "john@example.com"},
+  "ttl": 300
+}
+
+### Get data
+GET http://localhost:8088/data/user:1
+
+### Delete data
+DELETE http://localhost:8088/data/user:1
+
+### Publish notification
+POST http://localhost:8088/data/notify
+Content-Type: application/json
+
+{
+  "channel": "updates",
+  "message": "Hello from Redis Pub/Sub!"
+}
+
+### Check rate limit
+GET http://localhost:8088/rate-limit/client-1
+
+### Acquire distributed lock
+POST http://localhost:8088/locks/acquire/resource-1?client=worker-1
+
+### Execute with lock
+POST http://localhost:8088/locks/execute/resource-1

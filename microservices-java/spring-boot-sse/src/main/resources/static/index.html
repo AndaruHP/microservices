@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SSE Demo</title>
+    <style>
+        body { font-family: monospace; max-width: 800px; margin: 40px auto; }
+        #events { height: 400px; overflow-y: auto; border: 1px solid #ccc; padding: 10px; }
+        .event { padding: 5px; margin: 2px 0; border-left: 3px solid #007bff; }
+        .PRICE_UPDATE { border-left-color: #28a745; }
+        .ORDER_STATUS { border-left-color: #007bff; }
+        .SYSTEM_ALERT { border-left-color: #ffc107; }
+        .USER_ACTIVITY { border-left-color: #6c757d; }
+        .controls { margin-bottom: 10px; }
+        button { margin: 2px; padding: 5px 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>SSE Real-Time Event Feed</h2>
+    <div class="controls">
+        <button onclick="connectAll()">All Events</button>
+        <button onclick="connectType('PRICE_UPDATE')">Price Updates</button>
+        <button onclick="connectType('ORDER_STATUS')">Order Status</button>
+        <button onclick="connectType('SYSTEM_ALERT')">System Alerts</button>
+        <button onclick="disconnect()">Disconnect</button>
+    </div>
+    <div id="events"></div>
+
+    <script>
+        let eventSource;
+
+        function connectAll() {
+            connect('/stream/events');
+        }
+
+        function connectType(type) {
+            connect('/stream/events/' + type);
+        }
+
+        function connect(url) {
+            if (eventSource) eventSource.close();
+            document.getElementById('events').innerHTML = '';
+            eventSource = new EventSource(url);
+            eventSource.onmessage = function(e) {
+                const event = JSON.parse(e.data);
+                const div = document.createElement('div');
+                div.className = 'event ' + event.type;
+                div.innerHTML = `<strong>${event.type}</strong> [${new Date(event.timestamp).toLocaleTimeString()}] ${event.data}`;
+                document.getElementById('events').appendChild(div);
+                document.getElementById('events').scrollTop = 999999;
+            };
+            eventSource.onerror = function() {
+                console.log('SSE connection error, reconnecting...');
+            };
+        }
+
+        function disconnect() {
+            if (eventSource) {
+                eventSource.close();
+                eventSource = null;
+            }
+        }
+    </script>
+</body>
+</html>

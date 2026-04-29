@@ -1,0 +1,31 @@
+### Variables
+@baseUrl = http://localhost:8091
+@orderId = placeholder
+
+### Health Check
+GET {{baseUrl}}/health
+
+### Create Order
+POST {{baseUrl}}/orders/
+Content-Type: application/json
+
+{
+  "product": "Widget",
+  "quantity": 5,
+  "customer": "Alice"
+}
+
+### Get Order by ID
+GET {{baseUrl}}/orders/{{orderId}}
+
+### Get Order Count
+GET {{baseUrl}}/orders/count
+
+### Prometheus Metrics
+GET {{baseUrl}}/metrics
+
+### Run Instructions:
+# 1. pip install -r requirements.txt
+# 2. uvicorn main:app --host 0.0.0.0 --port 8091
+# 3. docker compose up -d
+# 4. Open http://localhost:3000 (admin/admin) and import grafana-dashboard.json

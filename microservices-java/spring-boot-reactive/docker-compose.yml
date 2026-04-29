@@ -1,0 +1,9 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: reactive
+      POSTGRES_USER: reactive
+      POSTGRES_PASSWORD: reactive
+    ports:
+      - "5432:5432"

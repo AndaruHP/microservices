@@ -1,0 +1,73 @@
+### ============================================================
+### Spring Boot Observability - API Test File
+### ============================================================
+### HOW TO RUN:
+### 1. Start monitoring stack: docker-compose up -d
+###    - Prometheus: http://localhost:9090
+###    - Grafana:    http://localhost:3000 (admin/admin)
+### 2. Run the app: mvn spring-boot:run
+### 3. Use IntelliJ HTTP Client or VS Code REST Client
+###    - IntelliJ: Click the green play button next to each request
+###    - VS Code: Install "REST Client" extension, click "Send Request"
+### ============================================================
+
+@baseUrl = http://localhost:8091
+@contentType = application/json
+
+### ============================================================
+### HEALTH & ACTUATOR
+### ============================================================
+
+### Health check - verify the application is running
+GET {{baseUrl}}/actuator/health
+Accept: {{contentType}}
+
+### Prometheus metrics - view all Micrometer metrics in Prometheus format
+GET {{baseUrl}}/actuator/prometheus
+
+### Metrics registry - list all available metrics
+GET {{baseUrl}}/actuator/metrics
+
+### Specific metric - request count
+GET {{baseUrl}}/actuator/metrics/http.server.requests
+Accept: {{contentType}}
+
+### Specific metric - JVM memory usage
+GET {{baseUrl}}/actuator/metrics/jvm.memory.used
+Accept: {{contentType}}
+
+### ============================================================
+### ORDERS
+### ============================================================
+
+### Create a new order
+POST {{baseUrl}}/orders
+Content-Type: {{contentType}}
+
+{
+  "productName": "Laptop",
+  "quantity": 2,
+  "price": 999.99,
+  "customerName": "John Doe"
+}
+
+### Get order by ID
+### Replace {orderId} with the ID returned from the POST above
+GET {{baseUrl}}/orders/1
+Accept: {{contentType}}
+
+### Get total order count
+GET {{baseUrl}}/orders/count
+Accept: {{contentType}}
+
+### ============================================================
+### OBSERVABILITY CHECKLIST
+### ============================================================
+### After making requests above:
+### 1. Open Prometheus: http://localhost:9090
+###    - Query: http_server_requests_total
+###    - Query: order_created_total
+### 2. Open Grafana: http://localhost:3000
+###    - Add Prometheus as data source (http://prometheus:9090)
+###    - Import or create dashboards with your metrics
+### ============================================================

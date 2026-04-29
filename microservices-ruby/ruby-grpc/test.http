@@ -1,0 +1,64 @@
+### Variables
+@host = http://localhost:8083
+
+### Health Check
+GET {{host}}/health
+Accept: application/json
+
+### Root
+GET {{host}}/
+Accept: application/json
+
+### Create Order via REST
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{
+  "customer": "alice",
+  "item": "laptop",
+  "quantity": 1
+}
+
+### Create Order - Bob
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{
+  "customer": "bob",
+  "item": "phone",
+  "quantity": 2
+}
+
+### Create Order - Missing Fields (400)
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{
+  "customer": "charlie"
+}
+
+### Get Orders by Customer
+GET {{host}}/api/orders/alice
+Accept: application/json
+
+### Get Orders by Customer - Bob
+GET {{host}}/api/orders/bob
+Accept: application/json
+
+### gRPC Endpoints (use grpcurl or grpc_cli)
+#
+# Unary - Create Order:
+# grpcurl -plaintext -d '{"customer":"alice","item":"laptop","quantity":1}' \
+#   localhost:9090 order.OrderService/CreateOrder
+#
+# Server Stream - Get Orders by Customer:
+# grpcurl -plaintext -d '{"customer":"alice"}' \
+#   localhost:9090 order.OrderService/GetOrdersByCustomer
+#
+# Client Stream - Bulk Create:
+# grpcurl -plaintext -d '[{"customer":"alice","item":"laptop","quantity":1},{"customer":"bob","item":"phone","quantity":2}]' \
+#   localhost:9090 order.OrderService/BulkCreateOrders
+#
+# Bidi Stream - Interactive:
+# grpcurl -plaintext -d '[{"create":{"customer":"alice","item":"laptop","quantity":1}},{"query":"alice"}]' \
+#   localhost:9090 order.OrderService/InteractiveOrders

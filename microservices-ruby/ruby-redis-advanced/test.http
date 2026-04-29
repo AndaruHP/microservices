@@ -1,0 +1,58 @@
+### ruby-redis-advanced Test File
+### Run: docker-compose up -d, then ruby app.rb
+
+@baseUrl = http://localhost:8088
+
+### Store data
+POST {{baseUrl}}/data/user:1
+Content-Type: application/json
+
+{
+  "value": "John Doe"
+}
+
+### Retrieve data (cache miss -> redis)
+GET {{baseUrl}}/data/user:1
+
+### Retrieve data (cache hit)
+GET {{baseUrl}}/data/user:1
+
+### Retrieve missing data
+GET {{baseUrl}}/data/missing
+
+### Delete data
+DELETE {{baseUrl}}/data/user:1
+
+### Publish notification
+POST {{baseUrl}}/data/notify
+Content-Type: application/json
+
+{
+  "channel": "updates",
+  "message": "New user registered"
+}
+
+### Check rate limit (first request)
+GET {{baseUrl}}/rate-limit/client-1
+
+### Check rate limit with custom max
+GET {{baseUrl}}/rate-limit/client-2?max=5
+
+### Acquire lock
+POST {{baseUrl}}/locks/acquire/resource-1
+Content-Type: application/json
+
+{
+  "client_id": "worker-1"
+}
+
+### Try to acquire same lock (should fail)
+POST {{baseUrl}}/locks/acquire/resource-1
+Content-Type: application/json
+
+{
+  "client_id": "worker-2"
+}
+
+### Execute with lock
+POST {{baseUrl}}/locks/execute/resource-2

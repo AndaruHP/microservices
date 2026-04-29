@@ -1,0 +1,20 @@
+### Variables
+@baseUrl = http://localhost:8080
+@contentType = application/json
+
+### Create an order
+POST {{baseUrl}}/orders
+Content-Type: {{contentType}}
+
+{
+  "item": "laptop",
+  "quantity": 2
+}
+
+### Create an order (minimal)
+POST {{baseUrl}}/orders
+Content-Type: {{contentType}}
+
+{
+  "item": "keyboard"
+}

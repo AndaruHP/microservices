@@ -1,0 +1,56 @@
+spring:
+  application:
+    name: spring-boot-resilience4j
+  main:
+    web-application-type: servlet
+
+resilience4j:
+  circuitbreaker:
+    aspectOrder: 1
+    instances:
+      externalService:
+        slidingWindowSize: 10
+        failureRateThreshold: 50
+        waitDurationInOpenState: 20s
+        permittedNumberOfCallsInHalfOpenState: 3
+        slidingWindowType: COUNT_BASED
+  retry:
+    aspectOrder: 2
+    instances:
+      externalService:
+        maxAttempts: 3
+        waitDuration: 1s
+        retryExceptions:
+          - java.lang.RuntimeException
+  bulkhead:
+    instances:
+      bulkheadService:
+        maxConcurrentCalls: 10
+        maxWaitDuration: 1s
+  ratelimiter:
+    instances:
+      rateLimiterService:
+        limitForPeriod: 5
+        limitRefreshPeriod: 1s
+        timeoutDuration: 0s
+  timelimiter:
+    instances:
+      externalService:
+        timeoutDuration: 5s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+
+server:
+  port: 8089
+
+logging:
+  level:
+    com.example.resilience: DEBUG
+    io.github.resilience4j: DEBUG

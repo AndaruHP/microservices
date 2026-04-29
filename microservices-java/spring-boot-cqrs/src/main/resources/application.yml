@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: spring-boot-cqrs
+axon:
+  axonserver:
+    enabled: false
+  serializer:
+    messages: jackson
+    events: jackson
+server:
+  port: 8087
+logging:
+  level:
+    com.example.cqrs: DEBUG
+    org.axonframework: INFO

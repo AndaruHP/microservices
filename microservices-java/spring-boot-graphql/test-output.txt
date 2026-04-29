@@ -1,0 +1,270 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------< com.example:spring-boot-graphql >-------------------
+[INFO] Building spring-boot-graphql 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ spring-boot-graphql ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ spring-boot-graphql ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ spring-boot-graphql ---
+[INFO] skip non existing resourceDirectory D:\Portofolio\microservices\spring-boot-graphql\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ spring-boot-graphql ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ spring-boot-graphql ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.example.graphql.GraphqlIntegrationTest
+01:39:03.424 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.graphql.GraphqlIntegrationTest]: GraphqlIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+01:39:03.693 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.graphql.GraphqlApplication for test class com.example.graphql.GraphqlIntegrationTest
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.0)
+
+2026-04-26T01:39:04.706+07:00  INFO 16420 --- [spring-boot-graphql] [           main] c.e.graphql.GraphqlIntegrationTest       : Starting GraphqlIntegrationTest using Java 21.0.2 with PID 16420 (started by Andaru in D:\Portofolio\microservices\spring-boot-graphql)
+2026-04-26T01:39:04.709+07:00  INFO 16420 --- [spring-boot-graphql] [           main] c.e.graphql.GraphqlIntegrationTest       : No active profile set, falling back to 1 default profile: "default"
+2026-04-26T01:39:07.522+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-04-26T01:39:07.557+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-26T01:39:07.559+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.24]
+2026-04-26T01:39:07.726+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-26T01:39:07.728+07:00  INFO 16420 --- [spring-boot-graphql] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2981 ms
+2026-04-26T01:39:09.106+07:00  INFO 16420 --- [spring-boot-graphql] [           main] efaultSchemaResourceGraphQlSourceBuilder : Loaded 1 resource(s) in the GraphQL schema.
+2026-04-26T01:39:09.714+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.b.a.g.GraphQlAutoConfiguration       : GraphQL schema inspection:
+	Unmapped fields: {}
+	Unmapped registrations: {}
+	Unmapped arguments: {}
+	Skipped types: []
+2026-04-26T01:39:09.813+07:00  INFO 16420 --- [spring-boot-graphql] [           main] s.b.a.g.s.GraphQlWebMvcAutoConfiguration : GraphQL endpoint HTTP POST /graphql
+2026-04-26T01:39:10.073+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring TestDispatcherServlet ''
+2026-04-26T01:39:10.073+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-04-26T01:39:10.076+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-04-26T01:39:10.201+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 49160 (http) with context path '/'
+2026-04-26T01:39:10.222+07:00  INFO 16420 --- [spring-boot-graphql] [           main] c.e.graphql.GraphqlIntegrationTest       : Started GraphqlIntegrationTest in 6.203 seconds (process running for 8.446)
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.0)
+
+2026-04-26T01:39:10.366+07:00  INFO 16420 --- [spring-boot-graphql] [           main] c.e.graphql.GraphqlIntegrationTest       : Starting GraphqlIntegrationTest using Java 21.0.2 with PID 16420 (started by Andaru in D:\Portofolio\microservices\spring-boot-graphql)
+2026-04-26T01:39:10.367+07:00  INFO 16420 --- [spring-boot-graphql] [           main] c.e.graphql.GraphqlIntegrationTest       : No active profile set, falling back to 1 default profile: "default"
+2026-04-26T01:39:10.880+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-04-26T01:39:10.884+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-26T01:39:10.885+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.24]
+2026-04-26T01:39:10.952+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-26T01:39:10.953+07:00  INFO 16420 --- [spring-boot-graphql] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 575 ms
+2026-04-26T01:39:11.113+07:00  INFO 16420 --- [spring-boot-graphql] [           main] efaultSchemaResourceGraphQlSourceBuilder : Loaded 1 resource(s) in the GraphQL schema.
+2026-04-26T01:39:11.143+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.b.a.g.GraphQlAutoConfiguration       : GraphQL schema inspection:
+	Unmapped fields: {}
+	Unmapped registrations: {}
+	Unmapped arguments: {}
+	Skipped types: []
+2026-04-26T01:39:11.150+07:00  INFO 16420 --- [spring-boot-graphql] [           main] s.b.a.g.s.GraphQlWebMvcAutoConfiguration : GraphQL endpoint HTTP POST /graphql
+2026-04-26T01:39:11.207+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring TestDispatcherServlet ''
+2026-04-26T01:39:11.207+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-04-26T01:39:11.209+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-04-26T01:39:11.231+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 49164 (http) with context path '/'
+2026-04-26T01:39:11.237+07:00  INFO 16420 --- [spring-boot-graphql] [           main] c.e.graphql.GraphqlIntegrationTest       : Started GraphqlIntegrationTest in 0.931 seconds (process running for 9.46)
+WARNING: A Java agent has been loaded dynamically (C:\Users\Andaru\.m2\repository\net\bytebuddy\byte-buddy-agent\1.14.16\byte-buddy-agent-1.14.16.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.0)
+
+2026-04-26T01:39:13.722+07:00  INFO 16420 --- [spring-boot-graphql] [           main] c.e.graphql.GraphqlIntegrationTest       : Starting GraphqlIntegrationTest using Java 21.0.2 with PID 16420 (started by Andaru in D:\Portofolio\microservices\spring-boot-graphql)
+2026-04-26T01:39:13.723+07:00  INFO 16420 --- [spring-boot-graphql] [           main] c.e.graphql.GraphqlIntegrationTest       : No active profile set, falling back to 1 default profile: "default"
+2026-04-26T01:39:14.139+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-04-26T01:39:14.142+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-26T01:39:14.143+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.24]
+2026-04-26T01:39:14.212+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-26T01:39:14.213+07:00  INFO 16420 --- [spring-boot-graphql] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 486 ms
+2026-04-26T01:39:14.368+07:00  INFO 16420 --- [spring-boot-graphql] [           main] efaultSchemaResourceGraphQlSourceBuilder : Loaded 1 resource(s) in the GraphQL schema.
+2026-04-26T01:39:14.396+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.b.a.g.GraphQlAutoConfiguration       : GraphQL schema inspection:
+	Unmapped fields: {}
+	Unmapped registrations: {}
+	Unmapped arguments: {}
+	Skipped types: []
+2026-04-26T01:39:14.401+07:00  INFO 16420 --- [spring-boot-graphql] [           main] s.b.a.g.s.GraphQlWebMvcAutoConfiguration : GraphQL endpoint HTTP POST /graphql
+2026-04-26T01:39:14.455+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring TestDispatcherServlet ''
+2026-04-26T01:39:14.456+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-04-26T01:39:14.457+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-04-26T01:39:14.475+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 49177 (http) with context path '/'
+2026-04-26T01:39:14.480+07:00  INFO 16420 --- [spring-boot-graphql] [           main] c.e.graphql.GraphqlIntegrationTest       : Started GraphqlIntegrationTest in 0.808 seconds (process running for 12.704)
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.0)
+
+2026-04-26T01:39:14.637+07:00  INFO 16420 --- [spring-boot-graphql] [           main] c.e.graphql.GraphqlIntegrationTest       : Starting GraphqlIntegrationTest using Java 21.0.2 with PID 16420 (started by Andaru in D:\Portofolio\microservices\spring-boot-graphql)
+2026-04-26T01:39:14.638+07:00  INFO 16420 --- [spring-boot-graphql] [           main] c.e.graphql.GraphqlIntegrationTest       : No active profile set, falling back to 1 default profile: "default"
+2026-04-26T01:39:15.007+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-04-26T01:39:15.008+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-26T01:39:15.011+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.24]
+2026-04-26T01:39:15.072+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-26T01:39:15.073+07:00  INFO 16420 --- [spring-boot-graphql] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 431 ms
+2026-04-26T01:39:15.214+07:00  INFO 16420 --- [spring-boot-graphql] [           main] efaultSchemaResourceGraphQlSourceBuilder : Loaded 1 resource(s) in the GraphQL schema.
+2026-04-26T01:39:15.238+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.b.a.g.GraphQlAutoConfiguration       : GraphQL schema inspection:
+	Unmapped fields: {}
+	Unmapped registrations: {}
+	Unmapped arguments: {}
+	Skipped types: []
+2026-04-26T01:39:15.242+07:00  INFO 16420 --- [spring-boot-graphql] [           main] s.b.a.g.s.GraphQlWebMvcAutoConfiguration : GraphQL endpoint HTTP POST /graphql
+2026-04-26T01:39:15.284+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring TestDispatcherServlet ''
+2026-04-26T01:39:15.285+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-04-26T01:39:15.286+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-04-26T01:39:15.305+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 49179 (http) with context path '/'
+2026-04-26T01:39:15.310+07:00  INFO 16420 --- [spring-boot-graphql] [           main] c.e.graphql.GraphqlIntegrationTest       : Started GraphqlIntegrationTest in 0.725 seconds (process running for 13.534)
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.0)
+
+2026-04-26T01:39:15.416+07:00  INFO 16420 --- [spring-boot-graphql] [           main] c.e.graphql.GraphqlIntegrationTest       : Starting GraphqlIntegrationTest using Java 21.0.2 with PID 16420 (started by Andaru in D:\Portofolio\microservices\spring-boot-graphql)
+2026-04-26T01:39:15.416+07:00  INFO 16420 --- [spring-boot-graphql] [           main] c.e.graphql.GraphqlIntegrationTest       : No active profile set, falling back to 1 default profile: "default"
+2026-04-26T01:39:15.781+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-04-26T01:39:15.782+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-26T01:39:15.783+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.24]
+2026-04-26T01:39:15.851+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-26T01:39:15.852+07:00  INFO 16420 --- [spring-boot-graphql] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 431 ms
+2026-04-26T01:39:15.996+07:00  INFO 16420 --- [spring-boot-graphql] [           main] efaultSchemaResourceGraphQlSourceBuilder : Loaded 1 resource(s) in the GraphQL schema.
+2026-04-26T01:39:16.020+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.b.a.g.GraphQlAutoConfiguration       : GraphQL schema inspection:
+	Unmapped fields: {}
+	Unmapped registrations: {}
+	Unmapped arguments: {}
+	Skipped types: []
+2026-04-26T01:39:16.026+07:00  INFO 16420 --- [spring-boot-graphql] [           main] s.b.a.g.s.GraphQlWebMvcAutoConfiguration : GraphQL endpoint HTTP POST /graphql
+2026-04-26T01:39:16.066+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring TestDispatcherServlet ''
+2026-04-26T01:39:16.067+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-04-26T01:39:16.068+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-04-26T01:39:16.091+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 49185 (http) with context path '/'
+2026-04-26T01:39:16.101+07:00  INFO 16420 --- [spring-boot-graphql] [           main] c.e.graphql.GraphqlIntegrationTest       : Started GraphqlIntegrationTest in 0.736 seconds (process running for 14.325)
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.0)
+
+2026-04-26T01:39:16.249+07:00  INFO 16420 --- [spring-boot-graphql] [           main] c.e.graphql.GraphqlIntegrationTest       : Starting GraphqlIntegrationTest using Java 21.0.2 with PID 16420 (started by Andaru in D:\Portofolio\microservices\spring-boot-graphql)
+2026-04-26T01:39:16.249+07:00  INFO 16420 --- [spring-boot-graphql] [           main] c.e.graphql.GraphqlIntegrationTest       : No active profile set, falling back to 1 default profile: "default"
+2026-04-26T01:39:16.595+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-04-26T01:39:16.598+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-26T01:39:16.599+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.24]
+2026-04-26T01:39:16.655+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-26T01:39:16.656+07:00  INFO 16420 --- [spring-boot-graphql] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 403 ms
+2026-04-26T01:39:16.768+07:00  INFO 16420 --- [spring-boot-graphql] [           main] efaultSchemaResourceGraphQlSourceBuilder : Loaded 1 resource(s) in the GraphQL schema.
+2026-04-26T01:39:16.794+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.b.a.g.GraphQlAutoConfiguration       : GraphQL schema inspection:
+	Unmapped fields: {}
+	Unmapped registrations: {}
+	Unmapped arguments: {}
+	Skipped types: []
+2026-04-26T01:39:16.800+07:00  INFO 16420 --- [spring-boot-graphql] [           main] s.b.a.g.s.GraphQlWebMvcAutoConfiguration : GraphQL endpoint HTTP POST /graphql
+2026-04-26T01:39:16.841+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring TestDispatcherServlet ''
+2026-04-26T01:39:16.843+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-04-26T01:39:16.845+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-04-26T01:39:16.880+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 49188 (http) with context path '/'
+2026-04-26T01:39:16.886+07:00  INFO 16420 --- [spring-boot-graphql] [           main] c.e.graphql.GraphqlIntegrationTest       : Started GraphqlIntegrationTest in 0.68 seconds (process running for 15.11)
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.0)
+
+2026-04-26T01:39:17.000+07:00  INFO 16420 --- [spring-boot-graphql] [           main] c.e.graphql.GraphqlIntegrationTest       : Starting GraphqlIntegrationTest using Java 21.0.2 with PID 16420 (started by Andaru in D:\Portofolio\microservices\spring-boot-graphql)
+2026-04-26T01:39:17.001+07:00  INFO 16420 --- [spring-boot-graphql] [           main] c.e.graphql.GraphqlIntegrationTest       : No active profile set, falling back to 1 default profile: "default"
+2026-04-26T01:39:17.351+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-04-26T01:39:17.353+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-26T01:39:17.354+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.24]
+2026-04-26T01:39:17.413+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-26T01:39:17.413+07:00  INFO 16420 --- [spring-boot-graphql] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 408 ms
+2026-04-26T01:39:17.515+07:00  INFO 16420 --- [spring-boot-graphql] [           main] efaultSchemaResourceGraphQlSourceBuilder : Loaded 1 resource(s) in the GraphQL schema.
+2026-04-26T01:39:17.537+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.b.a.g.GraphQlAutoConfiguration       : GraphQL schema inspection:
+	Unmapped fields: {}
+	Unmapped registrations: {}
+	Unmapped arguments: {}
+	Skipped types: []
+2026-04-26T01:39:17.541+07:00  INFO 16420 --- [spring-boot-graphql] [           main] s.b.a.g.s.GraphQlWebMvcAutoConfiguration : GraphQL endpoint HTTP POST /graphql
+2026-04-26T01:39:17.576+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring TestDispatcherServlet ''
+2026-04-26T01:39:17.576+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-04-26T01:39:17.577+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-04-26T01:39:17.593+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 49192 (http) with context path '/'
+2026-04-26T01:39:17.598+07:00  INFO 16420 --- [spring-boot-graphql] [           main] c.e.graphql.GraphqlIntegrationTest       : Started GraphqlIntegrationTest in 0.643 seconds (process running for 15.821)
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.0)
+
+2026-04-26T01:39:17.696+07:00  INFO 16420 --- [spring-boot-graphql] [           main] c.e.graphql.GraphqlIntegrationTest       : Starting GraphqlIntegrationTest using Java 21.0.2 with PID 16420 (started by Andaru in D:\Portofolio\microservices\spring-boot-graphql)
+2026-04-26T01:39:17.697+07:00  INFO 16420 --- [spring-boot-graphql] [           main] c.e.graphql.GraphqlIntegrationTest       : No active profile set, falling back to 1 default profile: "default"
+2026-04-26T01:39:18.095+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-04-26T01:39:18.097+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-26T01:39:18.099+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.24]
+2026-04-26T01:39:18.162+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-26T01:39:18.162+07:00  INFO 16420 --- [spring-boot-graphql] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 462 ms
+2026-04-26T01:39:18.299+07:00  INFO 16420 --- [spring-boot-graphql] [           main] efaultSchemaResourceGraphQlSourceBuilder : Loaded 1 resource(s) in the GraphQL schema.
+2026-04-26T01:39:18.339+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.b.a.g.GraphQlAutoConfiguration       : GraphQL schema inspection:
+	Unmapped fields: {}
+	Unmapped registrations: {}
+	Unmapped arguments: {}
+	Skipped types: []
+2026-04-26T01:39:18.347+07:00  INFO 16420 --- [spring-boot-graphql] [           main] s.b.a.g.s.GraphQlWebMvcAutoConfiguration : GraphQL endpoint HTTP POST /graphql
+2026-04-26T01:39:18.417+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring TestDispatcherServlet ''
+2026-04-26T01:39:18.417+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-04-26T01:39:18.419+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-04-26T01:39:18.445+07:00  INFO 16420 --- [spring-boot-graphql] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 49203 (http) with context path '/'
+2026-04-26T01:39:18.450+07:00  INFO 16420 --- [spring-boot-graphql] [           main] c.e.graphql.GraphqlIntegrationTest       : Started GraphqlIntegrationTest in 0.801 seconds (process running for 16.674)
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.46 s -- in com.example.graphql.GraphqlIntegrationTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  21.370 s
+[INFO] Finished at: 2026-04-26T01:39:18+07:00
+[INFO] ------------------------------------------------------------------------

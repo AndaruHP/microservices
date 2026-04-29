@@ -1,0 +1,98 @@
+### ============================================================
+### Spring Boot CQRS - Test HTTP File
+### Compatible with IntelliJ IDEA HTTP Client & VS Code REST Client
+### ============================================================
+###
+### HOW TO RUN:
+### 1. Start the CQRS application on port 8087
+###    (Axon Server should be running - see application.yml for config)
+### 2. In IntelliJ: click the green run arrow next to each request
+###    In VS Code: install "REST Client" extension, then click "Send Request"
+### ============================================================
+
+@baseUrl = http://localhost:8087
+
+### ============================================================
+### COMMAND ENDPOINTS (Write Side)
+### These modify state and are handled by the Command model.
+### ============================================================
+
+### Create a new product
+### The productId must be unique - it serves as the aggregate identifier
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "productId": "prod-001",
+  "name": "Wireless Mouse",
+  "description": "Ergonomic wireless mouse with USB receiver",
+  "price": 29.99
+}
+
+### Create another product
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "productId": "prod-002",
+  "name": "Mechanical Keyboard",
+  "description": "RGB mechanical keyboard with Cherry MX switches",
+  "price": 89.99
+}
+
+### Create a third product
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "productId": "prod-003",
+  "name": "USB-C Hub",
+  "description": "7-in-1 USB-C hub with HDMI and Ethernet",
+  "price": 49.99
+}
+
+### Update an existing product
+### Replace prod-001 with an actual product ID from create responses
+PUT {{baseUrl}}/products/prod-001
+Content-Type: application/json
+
+{
+  "name": "Wireless Mouse Pro",
+  "description": "Premium ergonomic wireless mouse with Bluetooth 5.0",
+  "price": 49.99
+}
+
+### Delete a product
+### Replace prod-003 with an actual product ID
+DELETE {{baseUrl}}/products/prod-003
+
+### ============================================================
+### QUERY ENDPOINTS (Read Side)
+### These read from the query model (projection) and do not
+### modify state.
+### ============================================================
+
+### Get all products
+### Returns a list of all product views from the read side
+GET {{baseUrl}}/products
+Accept: application/json
+
+### Get a single product by ID
+### Replace prod-001 with an actual product ID
+GET {{baseUrl}}/products/prod-001
+Accept: application/json
+
+### Get another product by ID
+GET {{baseUrl}}/products/prod-002
+Accept: application/json
+
+### ============================================================
+### WORKFLOW: Full CQRS Lifecycle
+### Execute these in order to see the complete flow:
+### 1. Create products (command side)
+### 2. Query products (read side)
+### 3. Update a product (command side)
+### 4. Query again to see the updated projection (read side)
+### 5. Delete a product (command side)
+### 6. Query again to confirm deletion (read side)
+### ============================================================

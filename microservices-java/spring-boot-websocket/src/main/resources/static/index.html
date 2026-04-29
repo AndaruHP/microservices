@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebSocket Chat Demo</title>
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stomp-websocket@2.3.4/lib/stomp.min.js"></script>
+    <style>
+        body { font-family: monospace; max-width: 600px; margin: 40px auto; }
+        #messages { height: 300px; overflow-y: auto; border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; }
+        .join { color: green; }
+        .leave { color: red; }
+        .message { color: blue; }
+        .system { color: gray; }
+    </style>
+</head>
+<body>
+    <h2>WebSocket Chat Demo</h2>
+    <div>
+        <input id="username" placeholder="Username" size="15">
+        <input id="roomId" placeholder="Room ID" size="15">
+        <button onclick="connect()">Connect</button>
+    </div>
+    <div id="messages"></div>
+    <div>
+        <input id="messageInput" placeholder="Message" size="50" onkeydown="if(event.key==='Enter')sendMessage()">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <script>
+        let stompClient;
+
+        function connect() {
+            const username = document.getElementById('username').value;
+            const roomId = document.getElementById('roomId').value;
+            if (!username || !roomId) return alert('Enter username and room ID');
+
+            const sock = new SockJS('/ws');
+            stompClient = Stomp.over(sock);
+            stompClient.connect({}, function(frame) {
+                logMessage('Connected!', 'system');
+                stompClient.subscribe('/topic/room/' + roomId, function(message) {
+                    const msg = JSON.parse(message.body);
+                    logMessage(`[${msg.type}] ${msg.sender}: ${msg.content}`, msg.type.toLowerCase());
+                });
+                stompClient.send('/app/chat/' + roomId + '/join', {}, JSON.stringify({
+                    roomId: roomId, sender: username, content: '', type: 'JOIN'
+                }));
+            });
+        }
+
+        function sendMessage() {
+            const username = document.getElementById('username').value;
+            const roomId = document.getElementById('roomId').value;
+            const content = document.getElementById('messageInput').value;
+            if (!stompClient || !content) return;
+            stompClient.send('/app/chat/' + roomId, {}, JSON.stringify({
+                roomId: roomId, sender: username, content: content, type: 'MESSAGE'
+            }));
+            document.getElementById('messageInput').value = '';
+        }
+
+        function logMessage(text, cls) {
+            const div = document.createElement('div');
+            div.className = cls;
+            div.textContent = text;
+            document.getElementById('messages').appendChild(div);
+        }
+
+        window.onbeforeunload = function() {
+            const roomId = document.getElementById('roomId').value;
+            const username = document.getElementById('username').value;
+            if (stompClient && stompClient.connected && roomId && username) {
+                stompClient.send('/app/chat/' + roomId + '/leave', {}, JSON.stringify({
+                    roomId: roomId, sender: username, content: '', type: 'LEAVE'
+                }));
+            }
+        };
+    </script>
+</body>
+</html>

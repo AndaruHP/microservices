@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ExternalStorageConfigurationManager" enabled="true" />
+  <component name="MavenProjectsManager">
+    <option name="originalFiles">
+      <list>
+        <option value="$PROJECT_DIR$/spring-boot-sse/pom.xml" />
+        <option value="$PROJECT_DIR$/spring-boot-cqrs/pom.xml" />
+        <option value="$PROJECT_DIR$/spring-boot-grpc/pom.xml" />
+        <option value="$PROJECT_DIR$/spring-boot-saga/pom.xml" />
+        <option value="$PROJECT_DIR$/spring-boot-kafka/pom.xml" />
+        <option value="$PROJECT_DIR$/spring-boot-graphql/pom.xml" />
+        <option value="$PROJECT_DIR$/spring-boot-tracing/pom.xml" />
+        <option value="$PROJECT_DIR$/spring-boot-rabbitmq/pom.xml" />
+        <option value="$PROJECT_DIR$/spring-boot-reactive/pom.xml" />
+        <option value="$PROJECT_DIR$/spring-boot-websocket/pom.xml" />
+        <option value="$PROJECT_DIR$/spring-boot-api-gateway/pom.xml" />
+        <option value="$PROJECT_DIR$/spring-boot-multi-module/pom.xml" />
+        <option value="$PROJECT_DIR$/spring-boot-resilience4j/pom.xml" />
+        <option value="$PROJECT_DIR$/spring-boot-observability/pom.xml" />
+        <option value="$PROJECT_DIR$/spring-boot-redis-advanced/pom.xml" />
+        <option value="$PROJECT_DIR$/spring-boot-testcontainers/pom.xml" />
+      </list>
+    </option>
+  </component>
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_21" default="true" project-jdk-name="temurin-21" project-jdk-type="JavaSDK">
+    <output url="file://$PROJECT_DIR$/out" />
+  </component>
+</project>

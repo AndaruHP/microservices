@@ -1,0 +1,47 @@
+### go-cqrs Test File
+### Run: go run . (starts on :8087)
+### Then send requests below in VS Code with REST Client extension
+
+### Create a product
+POST http://localhost:8087/products
+Content-Type: application/json
+
+{
+  "name": "Laptop Pro",
+  "price": 1299.99,
+  "description": "High-performance laptop"
+}
+
+### Create another product
+POST http://localhost:8087/products
+Content-Type: application/json
+
+{
+  "name": "Wireless Mouse",
+  "price": 29.99,
+  "description": "Ergonomic wireless mouse"
+}
+
+### Get all products
+GET http://localhost:8087/products
+
+### Get product by ID (replace with actual ID from create response)
+GET http://localhost:8087/products/prod-1234567890
+
+### Update product (replace ID)
+PUT http://localhost:8087/products/prod-1234567890
+Content-Type: application/json
+
+{
+  "name": "Laptop Pro Max",
+  "price": 1499.99
+}
+
+### Get product history (replace ID)
+GET http://localhost:8087/products/prod-1234567890/history
+
+### Delete product (replace ID)
+DELETE http://localhost:8087/products/prod-1234567890
+
+### Try to get deleted product (should return 404)
+GET http://localhost:8087/products/prod-1234567890

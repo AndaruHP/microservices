@@ -1,0 +1,21 @@
+### Variables
+@baseUrl = http://localhost:8082
+@contentType = application/json
+
+### Create a room
+POST {{baseUrl}}/rooms
+Content-Type: {{contentType}}
+
+{
+  "name": "general"
+}
+
+### List rooms
+GET {{baseUrl}}/rooms
+
+### Delete a room
+DELETE {{baseUrl}}/rooms/general
+
+### WebSocket connection (use wscat or similar)
+# wscat -c ws://localhost:8082/ws
+# Then type your username, then: JOIN general

@@ -1,0 +1,67 @@
+### Variables
+@gatewayUrl = http://localhost:8096
+@orderUrl = http://localhost:8094
+@inventoryUrl = http://localhost:8095
+
+### Gateway Health Check
+GET {{gatewayUrl}}/health
+
+### Create Order (via Gateway)
+POST {{gatewayUrl}}/api/orders
+Content-Type: application/json
+
+{
+  "customerName": "John Doe",
+  "product": "Laptop",
+  "quantity": 1,
+  "price": 999.99
+}
+
+### Get All Orders (via Gateway)
+GET {{gatewayUrl}}/api/orders
+
+### Create Inventory Item (via Gateway)
+POST {{gatewayUrl}}/api/inventory
+Content-Type: application/json
+
+{
+  "name": "Laptop",
+  "sku": "LAPTOP-001",
+  "quantity": 50,
+  "price": 999.99
+}
+
+### Get All Inventory (via Gateway)
+GET {{gatewayUrl}}/api/inventory
+
+### Create Order (direct to order-service)
+POST {{orderUrl}}/orders
+Content-Type: application/json
+
+{
+  "customerName": "Jane Smith",
+  "product": "Phone",
+  "quantity": 2,
+  "price": 499.99
+}
+
+### Create Inventory (direct to inventory-service)
+POST {{inventoryUrl}}/inventory
+Content-Type: application/json
+
+{
+  "name": "Phone",
+  "sku": "PHONE-001",
+  "quantity": 100,
+  "price": 499.99
+}
+
+### Run Instructions:
+# 1. Install dependencies: npm install
+# 2. Start all services: npm run start:all
+#    Or start individually:
+#    npm run start:order
+#    npm run start:inventory
+#    npm run start:gateway
+# 3. Or use Docker: npm run docker:up
+# 4. Use the gateway (port 8096) for all requests

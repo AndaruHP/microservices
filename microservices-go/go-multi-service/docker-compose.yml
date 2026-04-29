@@ -1,0 +1,37 @@
+services:
+  order-service:
+    build:
+      context: ./order-service
+      dockerfile: Dockerfile
+    ports:
+      - "8094:8094"
+    networks:
+      - microservices
+
+  inventory-service:
+    build:
+      context: ./inventory-service
+      dockerfile: Dockerfile
+    ports:
+      - "8095:8095"
+    networks:
+      - microservices
+
+  gateway:
+    build:
+      context: ./gateway
+      dockerfile: Dockerfile
+    ports:
+      - "8096:8096"
+    environment:
+      - ORDER_SERVICE_URL=http://order-service:8094
+      - INVENTORY_SERVICE_URL=http://inventory-service:8095
+    depends_on:
+      - order-service
+      - inventory-service
+    networks:
+      - microservices
+
+networks:
+  microservices:
+    driver: bridge

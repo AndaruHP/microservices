@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: spring-boot-graphql
+  graphql:
+    path: /graphql
+    graphiql:
+      enabled: true
+      path: /graphiql
+server:
+  port: 8084

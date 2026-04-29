@@ -1,0 +1,151 @@
+### ============================================
+### Spring Boot GraphQL Service - API Tests
+### ============================================
+###
+### Prerequisites:
+###   1. Run the application: mvn spring-boot:run
+###
+### Port:
+###   - GraphQL API:    http://localhost:8084
+###   - GraphiQL UI:    http://localhost:8084/graphiql
+###
+### Tips:
+###   - Open GraphiQL in your browser for an interactive query builder
+###   - GraphQL uses POST for all operations (queries & mutations)
+###   - The "query" field contains the GraphQL operation as a string
+### ============================================
+
+@baseUrl = http://localhost:8084
+
+### ============================================
+### GraphQL Queries
+### ============================================
+
+### Get all books
+POST {{baseUrl}}/graphql
+Content-Type: application/json
+Accept: application/json
+
+{
+  "query": "{ books { id title author year price } }"
+}
+
+### ============================================
+
+### Get all authors
+POST {{baseUrl}}/graphql
+Content-Type: application/json
+Accept: application/json
+
+{
+  "query": "{ authors { id name books { id title } } }"
+}
+
+### ============================================
+
+### Get a single book by ID
+### Replace "1" with an actual book ID from your database
+POST {{baseUrl}}/graphql
+Content-Type: application/json
+Accept: application/json
+
+{
+  "query": "query GetBook($id: ID!) { book(id: $id) { id title author year price } }",
+  "variables": {
+    "id": "1"
+  }
+}
+
+### ============================================
+
+### Get books by author name (if resolver supports filtering)
+POST {{baseUrl}}/graphql
+Content-Type: application/json
+Accept: application/json
+
+{
+  "query": "{ books { id title author year price } authors { id name } }"
+}
+
+### ============================================
+### GraphQL Mutations
+### ============================================
+
+### Create a new book
+POST {{baseUrl}}/graphql
+Content-Type: application/json
+Accept: application/json
+
+{
+  "query": "mutation CreateBook($title: String!, $author: String!, $year: Int!, $price: Double!) { createBook(title: $title, author: $author, year: $year, price: $price) { id title author year price } }",
+  "variables": {
+    "title": "Clean Architecture",
+    "author": "Robert C. Martin",
+    "year": 2017,
+    "price": 39.99
+  }
+}
+
+### ============================================
+
+### Create another book
+POST {{baseUrl}}/graphql
+Content-Type: application/json
+Accept: application/json
+
+{
+  "query": "mutation CreateBook($title: String!, $author: String!, $year: Int!, $price: Double!) { createBook(title: $title, author: $author, year: $year, price: $price) { id title author year price } }",
+  "variables": {
+    "title": "Design Patterns",
+    "author": "Gang of Four",
+    "year": 1994,
+    "price": 49.99
+  }
+}
+
+### ============================================
+
+### Delete a book by ID
+### Replace "1" with an actual book ID to delete
+POST {{baseUrl}}/graphql
+Content-Type: application/json
+Accept: application/json
+
+{
+  "query": "mutation DeleteBook($id: ID!) { deleteBook(id: $id) }",
+  "variables": {
+    "id": "1"
+  }
+}
+
+### ============================================
+### Named Operations (Best Practice)
+### ============================================
+
+### Get all books with named query
+POST {{baseUrl}}/graphql
+Content-Type: application/json
+Accept: application/json
+
+{
+  "query": "query GetAllBooks { books { id title author year price } }"
+}
+
+### ============================================
+
+### Create book with named mutation
+POST {{baseUrl}}/graphql
+Content-Type: application/json
+Accept: application/json
+
+{
+  "query": "mutation CreateNewBook($input: BookInput!) { createBook(input: $input) { id title author year price } }",
+  "variables": {
+    "input": {
+      "title": "Refactoring",
+      "author": "Martin Fowler",
+      "year": 1999,
+      "price": 44.99
+    }
+  }
+}

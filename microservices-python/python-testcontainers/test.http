@@ -1,0 +1,33 @@
+### Variables
+@baseUrl = http://localhost:8093
+@productId = placeholder
+
+### Create Product
+POST {{baseUrl}}/products/
+Content-Type: application/json
+
+{
+  "name": "Widget",
+  "price": 29.99,
+  "stock": 100
+}
+
+### Get Product by ID
+GET {{baseUrl}}/products/{{productId}}
+
+### Update Product
+PUT {{baseUrl}}/products/{{productId}}
+Content-Type: application/json
+
+{
+  "price": 24.99,
+  "stock": 150
+}
+
+### Delete Product
+DELETE {{baseUrl}}/products/{{productId}}
+
+### Run Instructions:
+# 1. pip install -r requirements.txt
+# 2. uvicorn main:app --host 0.0.0.0 --port 8093
+# 3. pytest tests/ -v

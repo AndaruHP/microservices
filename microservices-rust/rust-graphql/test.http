@@ -1,0 +1,53 @@
+### rust-graphql - Test HTTP File
+### Run: curl -X POST http://localhost:8084/graphql -H "Content-Type: application/json" -d '{"query":"{ books { id title price } }"}'
+
+### 1. Get all books
+POST http://localhost:8084/graphql
+Content-Type: application/json
+
+{
+  "query": "{ books { id title isbn authorId price } }"
+}
+
+### 2. Get a single book by ID
+POST http://localhost:8084/graphql
+Content-Type: application/json
+
+{
+  "query": "{ book(id: 1) { id title isbn authorId price } }"
+}
+
+### 3. Get all authors
+POST http://localhost:8084/graphql
+Content-Type: application/json
+
+{
+  "query": "{ authors { id name bio } }"
+}
+
+### 4. Get a single author by ID
+POST http://localhost:8084/graphql
+Content-Type: application/json
+
+{
+  "query": "{ author(id: 1) { id name bio } }"
+}
+
+### 5. Create a new book
+POST http://localhost:8084/graphql
+Content-Type: application/json
+
+{
+  "query": "mutation { createBook(input: { title: \"Rust Design Patterns\", isbn: \"978-0-13-578178-6\", authorId: 1, price: 29.99 }) { id title isbn authorId price } }"
+}
+
+### 6. Delete a book
+POST http://localhost:8084/graphql
+Content-Type: application/json
+
+{
+  "query": "mutation { deleteBook(id: 3) }"
+}
+
+### 7. GraphQL Playground (open in browser)
+# GET http://localhost:8084/graphql/playground

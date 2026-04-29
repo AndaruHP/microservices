@@ -1,0 +1,26 @@
+### Variables
+@baseUrl = http://localhost:8086
+
+### Create Order
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "itemId": "item_001",
+  "quantity": 2,
+  "customerEmail": "customer@example.com"
+}
+
+### Create Order (minimal)
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "itemId": "item_002"
+}
+
+### Get Order Status (replace with actual orderId)
+GET {{baseUrl}}/orders/ord_1234567890_abc123
+
+### Get Order Status (example)
+GET {{baseUrl}}/orders/order_1

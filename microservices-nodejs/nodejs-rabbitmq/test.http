@@ -1,0 +1,28 @@
+### Variables
+@host = http://localhost:8081
+
+### Send a message
+POST {{host}}/messages
+Content-Type: application/json
+
+{
+  "content": "test order"
+}
+
+### Send another message
+POST {{host}}/messages
+Content-Type: application/json
+
+{
+  "content": "premium order"
+}
+
+### Health check
+GET {{host}}/health
+
+### Run instructions:
+### 1. Start RabbitMQ: docker-compose up -d
+### 2. Install deps: npm install
+### 3. Start service: npm start
+### 4. Run this file in VS Code with REST Client extension
+### 5. View management UI: http://localhost:15672 (guest/guest)

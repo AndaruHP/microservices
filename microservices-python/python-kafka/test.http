@@ -1,0 +1,21 @@
+### Variables
+@baseUrl = http://localhost:8080
+
+### Health Check
+GET {{baseUrl}}/health
+
+### Create Order
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "item": "laptop"
+}
+
+### Create Another Order
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "item": "keyboard"
+}

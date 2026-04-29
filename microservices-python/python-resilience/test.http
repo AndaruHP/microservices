@@ -1,0 +1,29 @@
+### Variables
+@baseUrl = http://localhost:8089
+@contentType = application/json
+
+### Test circuit breaker
+POST {{baseUrl}}/resilience/circuit-breaker
+
+### Test bulkhead
+POST {{baseUrl}}/resilience/bulkhead
+
+### Test rate limiter
+POST {{baseUrl}}/resilience/rate-limiter
+
+### Test time limiter (will timeout)
+POST {{baseUrl}}/resilience/time-limiter
+
+### Enable failure mode
+POST {{baseUrl}}/resilience/external-service/fail
+
+### Recover service
+POST {{baseUrl}}/resilience/external-service/recover
+
+### Get service count and circuit state
+GET {{baseUrl}}/resilience/external-service/count
+
+### Run instructions:
+# 1. pip install -r requirements.txt
+# 2. uvicorn main:app --port 8089
+# 3. Send requests above using VS Code REST Client or similar tool

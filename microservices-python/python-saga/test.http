@@ -1,0 +1,22 @@
+### Python Saga Service - Test HTTP
+### Run: docker-compose up -d && uvicorn main:app --port 8086
+### Base URL: http://localhost:8086
+
+@baseUrl = http://localhost:8086
+
+### Health Check
+GET {{baseUrl}}/health
+
+### Create Order
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "customer_id": "cust-001",
+  "product_id": "prod-100",
+  "quantity": 3,
+  "total_amount": 29.97
+}
+
+### Get Order
+GET {{baseUrl}}/orders/abc123

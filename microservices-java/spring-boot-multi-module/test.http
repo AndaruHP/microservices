@@ -1,0 +1,168 @@
+### ============================================================
+### Spring Boot Multi-Module - API Test File
+### ============================================================
+### HOW TO RUN:
+### Option A - Docker Compose (recommended):
+###   docker-compose up -d
+###   All services start automatically on their respective ports
+###
+### Option B - Run individually:
+###   1. order-service:    mvn spring-boot:run -pl order-service    (port 8094)
+###   2. inventory-service: mvn spring-boot:run -pl inventory-service (port 8095)
+###   3. gateway-service:   mvn spring-boot:run -pl gateway-service   (port 8096)
+###
+### Use IntelliJ HTTP Client or VS Code REST Client
+###   - IntelliJ: Click the green play button next to each request
+###   - VS Code: Install "REST Client" extension, click "Send Request"
+### ============================================================
+
+@orderServiceUrl = http://localhost:8094
+@inventoryServiceUrl = http://localhost:8095
+@gatewayUrl = http://localhost:8096
+@contentType = application/json
+
+### ============================================================
+### ORDER SERVICE (port 8094)
+### ============================================================
+
+### Create a new order
+POST {{orderServiceUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "productName": "Mechanical Keyboard",
+  "quantity": 1,
+  "price": 149.99,
+  "customerName": "Alice Johnson"
+}
+
+### Get order by ID
+### Replace {id} with the ID returned from the POST above
+GET {{orderServiceUrl}}/api/orders/1
+Accept: {{contentType}}
+
+### Get all orders
+GET {{orderServiceUrl}}/api/orders
+Accept: {{contentType}}
+
+### Update an existing order
+### Replace {id} with an existing order ID
+PUT {{orderServiceUrl}}/api/orders/1
+Content-Type: {{contentType}}
+
+{
+  "productName": "Mechanical Keyboard",
+  "quantity": 2,
+  "price": 149.99,
+  "customerName": "Alice Johnson"
+}
+
+### Delete an order
+### Replace {id} with the ID of the order to delete
+DELETE {{orderServiceUrl}}/api/orders/1
+
+### ============================================================
+### INVENTORY SERVICE (port 8095)
+### ============================================================
+
+### Create a new inventory item
+POST {{inventoryServiceUrl}}/api/inventory
+Content-Type: {{contentType}}
+
+{
+  "itemName": "Mechanical Keyboard",
+  "quantity": 500,
+  "warehouse": "Main Warehouse"
+}
+
+### Get inventory item by name
+GET {{inventoryServiceUrl}}/api/inventory/Mechanical%20Keyboard
+Accept: {{contentType}}
+
+### Reduce stock for an inventory item
+### Replace {item} with the item name (URL-encoded)
+POST {{inventoryServiceUrl}}/api/inventory/Mechanical%20Keyboard/reduce
+Content-Type: {{contentType}}
+
+{
+  "quantity": 1
+}
+
+### Get all inventory items
+GET {{inventoryServiceUrl}}/api/inventory
+Accept: {{contentType}}
+
+### Update an inventory item
+### Replace {id} with the inventory item ID
+PUT {{inventoryServiceUrl}}/api/inventory/1
+Content-Type: {{contentType}}
+
+{
+  "itemName": "Mechanical Keyboard",
+  "quantity": 499,
+  "warehouse": "Main Warehouse"
+}
+
+### Delete an inventory item
+### Replace {id} with the inventory item ID to delete
+DELETE {{inventoryServiceUrl}}/api/inventory/1
+
+### ============================================================
+### GATEWAY SERVICE (port 8096)
+### ============================================================
+
+### Create order via Gateway (routes to order-service)
+POST {{gatewayUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "productName": "USB-C Hub",
+  "quantity": 3,
+  "price": 49.99,
+  "customerName": "Bob Williams"
+}
+
+### Get all orders via Gateway
+GET {{gatewayUrl}}/api/orders
+Accept: {{contentType}}
+
+### Get all inventory via Gateway (routes to inventory-service)
+GET {{gatewayUrl}}/api/inventory
+Accept: {{contentType}}
+
+### ============================================================
+### DEMO FLOW - Complete Order Lifecycle
+### ============================================================
+### Step 1: Add inventory item
+POST {{inventoryServiceUrl}}/api/inventory
+Content-Type: {{contentType}}
+
+{
+  "itemName": "Webcam HD",
+  "quantity": 100,
+  "warehouse": "Main Warehouse"
+}
+
+### Step 2: Verify inventory exists
+GET {{inventoryServiceUrl}}/api/inventory/Webcam%20HD
+Accept: {{contentType}}
+
+### Step 3: Create order (should reduce inventory)
+POST {{orderServiceUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "productName": "Webcam HD",
+  "quantity": 2,
+  "price": 79.99,
+  "customerName": "Charlie Brown"
+}
+
+### Step 4: Verify inventory was reduced
+GET {{inventoryServiceUrl}}/api/inventory/Webcam%20HD
+Accept: {{contentType}}
+
+### Step 5: Verify order was created
+GET {{orderServiceUrl}}/api/orders
+Accept: {{contentType}}
+### ============================================================

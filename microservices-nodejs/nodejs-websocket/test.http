@@ -1,0 +1,44 @@
+### Variables
+@host = http://localhost:8082
+@wsHost = ws://localhost:8082
+
+### Create a room
+POST {{host}}/rooms
+Content-Type: application/json
+
+{
+  "name": "general"
+}
+
+### Create another room
+POST {{host}}/rooms
+Content-Type: application/json
+
+{
+  "name": "orders"
+}
+
+### List all rooms
+GET {{host}}/rooms
+
+### Delete a room
+DELETE {{host}}/rooms/general
+
+### Health check
+GET {{host}}/health
+
+### WebSocket connections (use REST Client or wscat):
+### Connect to general room:
+### wscat -c "{{wsHost}}/ws?room=general"
+###
+### Connect to orders room:
+### wscat -c "{{wsHost}}/ws?room=orders"
+###
+### Send a message (after connecting):
+### {"content": "Hello from room!"}
+###
+### Run instructions:
+### 1. Install deps: npm install
+### 2. Start service: npm start
+### 3. Use wscat: npm install -g wscat
+### 4. Connect: wscat -c "ws://localhost:8082/ws?room=general"

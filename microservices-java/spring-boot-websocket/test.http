@@ -1,0 +1,117 @@
+### ============================================================
+### Spring Boot + WebSocket - API Test File
+### ============================================================
+### HOW TO RUN:
+### 1. Run the Spring Boot app: mvn spring-boot:run
+### 2. Use your IDE's HTTP Client to execute REST requests below
+###    - VS Code: Install "REST Client" extension, click "Send Request"
+###    - IntelliJ: Built-in HTTP Client, click the green play button
+###
+### WEBSOCKET TESTING:
+### The WebSocket endpoint (/ws) cannot be tested with HTTP Client.
+### Use one of these alternatives:
+###   - wscat: npm install -g wscat && wscat -c ws://localhost:8082/ws
+###   - Browser console: new WebSocket("ws://localhost:8082/ws")
+###   - IntelliJ HTTP Client: Use the "websocket" keyword (IDEA 2022+)
+###   - Postman: Has built-in WebSocket support
+### ============================================================
+
+@baseUrl = http://localhost:8082
+@contentType = application/json
+
+### ============================================================
+### Health Check
+### ============================================================
+
+# Verify the application is running
+GET {{baseUrl}}/actuator/health
+Accept: {{contentType}}
+
+### ============================================================
+### Rooms API
+### ============================================================
+
+# Create a new chat room
+# Returns the created room with its name and creation timestamp
+POST {{baseUrl}}/rooms
+Content-Type: {{contentType}}
+
+{
+  "name": "general"
+}
+
+###
+
+# Create another room
+POST {{baseUrl}}/rooms
+Content-Type: {{contentType}}
+
+{
+  "name": "random"
+}
+
+###
+
+# Create a private room
+POST {{baseUrl}}/rooms
+Content-Type: {{contentType}}
+
+{
+  "name": "dev-team"
+}
+
+###
+
+# List all available chat rooms
+GET {{baseUrl}}/rooms
+Accept: {{contentType}}
+
+###
+
+# Delete a specific room by name
+# Replace "general" with any existing room name
+DELETE {{baseUrl}}/rooms/general
+Accept: {{contentType}}
+
+###
+
+# Delete another room
+DELETE {{baseUrl}}/rooms/random
+Accept: {{contentType}}
+
+### ============================================================
+### WebSocket Endpoint (informational)
+### ============================================================
+
+# WebSocket endpoint for real-time messaging
+# Connect using a WebSocket client:
+#   wscat -c ws://localhost:8082/ws
+#
+# Subscribe to a topic to receive messages:
+#   /topic/messages
+#
+# Send messages to:
+#   /app/chat (example destination - check STOMP configuration)
+#
+# NOTE: This HTTP file cannot test WebSocket connections.
+# Use wscat, browser console, or Postman for WebSocket testing.
+
+### ============================================================
+### Room Edge Cases
+### ============================================================
+
+# Try to create a room with an empty name (should fail or use default)
+POST {{baseUrl}}/rooms
+Content-Type: {{contentType}}
+
+{
+  "name": ""
+}
+
+###
+
+# Try to delete a non-existent room (should return 404)
+DELETE {{baseUrl}}/rooms/nonexistent
+Accept: {{contentType}}
+
+###

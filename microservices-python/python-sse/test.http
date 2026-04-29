@@ -1,0 +1,22 @@
+### Python SSE Service - Test HTTP
+### Run: uvicorn main:app --port 8085
+### Base URL: http://localhost:8085
+
+@baseUrl = http://localhost:8085
+
+### Health Check
+GET {{baseUrl}}/health
+
+### Stream All Events (SSE - open in browser or curl)
+### Use curl: curl -N http://localhost:8085/stream/events
+GET {{baseUrl}}/stream/events
+
+### Stream Events by Type (SSE)
+### Use curl: curl -N http://localhost:8085/stream/events/order
+GET {{baseUrl}}/stream/events/order
+
+### Get Events Info
+GET {{baseUrl}}/events
+
+### Get Event Count
+GET {{baseUrl}}/events/count

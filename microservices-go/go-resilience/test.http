@@ -1,0 +1,51 @@
+### go-resilience Test File
+### Run: go run . (starts on :8089)
+### No external dependencies needed
+
+### Test circuit breaker (call multiple times to trip)
+POST http://localhost:8089/resilience/circuit-breaker
+Content-Type: application/json
+
+{}
+
+### Test bulkhead (simulate work)
+POST http://localhost:8089/resilience/bulkhead
+Content-Type: application/json
+
+{
+  "duration": 500
+}
+
+### Test rate limiter (call rapidly to exhaust tokens)
+POST http://localhost:8089/resilience/rate-limiter
+
+### Test time limiter (operation within timeout)
+POST http://localhost:8089/resilience/time-limiter
+Content-Type: application/json
+
+{
+  "duration": 1000
+}
+
+### Test time limiter (operation exceeds timeout - will timeout)
+POST http://localhost:8089/resilience/time-limiter
+Content-Type: application/json
+
+{
+  "duration": 10000
+}
+
+### Set external service to FAIL mode
+POST http://localhost:8089/resilience/external-service/fail
+
+### Call external service (will fail)
+POST http://localhost:8089/resilience/circuit-breaker
+
+### Test retry with failing service
+POST http://localhost:8089/resilience/retry
+
+### Set external service to RECOVER mode
+POST http://localhost:8089/resilience/external-service/recover
+
+### Check call count
+GET http://localhost:8089/resilience/external-service/count

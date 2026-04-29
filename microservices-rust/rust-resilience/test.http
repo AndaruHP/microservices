@@ -1,0 +1,58 @@
+### Variables
+@baseUrl = http://localhost:8089
+@contentType = application/json
+
+### Test Circuit Breaker
+POST {{baseUrl}}/resilience/circuit-breaker
+Content-Type: {{contentType}}
+
+{}
+
+### Test Bulkhead
+POST {{baseUrl}}/resilience/bulkhead
+Content-Type: {{contentType}}
+
+{}
+
+### Test Rate Limiter
+POST {{baseUrl}}/resilience/rate-limiter
+Content-Type: {{contentType}}
+
+{}
+
+### Test Time Limiter
+POST {{baseUrl}}/resilience/time-limiter
+Content-Type: {{contentType}}
+
+{}
+
+### Test Retry
+POST {{baseUrl}}/resilience/retry
+Content-Type: {{contentType}}
+
+{
+  "max_retries": 5
+}
+
+### Mark External Service as Failed
+POST {{baseUrl}}/resilience/external-service/fail
+Content-Type: {{contentType}}
+
+{}
+
+### Recover External Service
+POST {{baseUrl}}/resilience/external-service/recover
+Content-Type: {{contentType}}
+
+{}
+
+### Get External Service Count
+GET {{baseUrl}}/resilience/external-service/count
+
+### Run Instructions
+# 1. Start the server: cargo run
+# 2. Execute each request above
+# 3. Circuit breaker opens after 3 consecutive failures
+# 4. Bulkhead limits concurrent requests
+# 5. Rate limiter allows 10 requests per 60 seconds
+# 6. Time limiter enforces operation timeout

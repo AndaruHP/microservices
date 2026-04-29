@@ -1,0 +1,35 @@
+### rust-testcontainers - Test HTTP
+### Run: `cargo run` then execute these requests
+
+@baseUrl = http://localhost:8093
+
+### Create Product
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "name": "Wireless Headphones",
+  "price": 79.99,
+  "stock": 50
+}
+
+### Get Product by ID (replace with actual ID)
+GET {{baseUrl}}/products/YOUR_PRODUCT_ID_HERE
+
+### Update Product
+PUT {{baseUrl}}/products/YOUR_PRODUCT_ID_HERE
+Content-Type: application/json
+
+{
+  "name": "Premium Wireless Headphones",
+  "price": 99.99,
+  "stock": 25
+}
+
+### Delete Product
+DELETE {{baseUrl}}/products/YOUR_PRODUCT_ID_HERE
+
+### Instructions:
+# 1. Run `cargo run` in the project directory
+# 2. Run tests: `cargo test`
+# 3. Tests use testcontainers for integration testing

@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: spring-boot-reactive
+  sql:
+    init:
+      mode: always
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5432/reactive
+    username: reactive
+    password: reactive
+server:
+  port: 8090
+logging:
+  level:
+    com.example.reactive: DEBUG
+    org.springframework.r2dbc: DEBUG

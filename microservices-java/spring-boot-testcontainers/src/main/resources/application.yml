@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: spring-boot-testcontainers
+  datasource:
+    url: jdbc:postgresql://localhost:5432/testdb
+    username: testuser
+    password: testpass
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+server:
+  port: 8093

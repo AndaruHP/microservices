@@ -1,0 +1,41 @@
+### Variables
+@baseUrl = http://localhost:8080
+
+### Health Check
+GET {{baseUrl}}/health
+
+### Route to Orders Service
+GET {{baseUrl}}/api/orders
+
+### Create Order via Gateway
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+
+{
+  "item": "laptop",
+  "quantity": 1
+}
+
+### Route to Users Service
+GET {{baseUrl}}/api/users
+
+### Create User via Gateway
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "john@example.com"
+}
+
+### Route to Products Service
+GET {{baseUrl}}/api/products
+
+### Create Product via Gateway
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Wireless Mouse",
+  "price": 29.99
+}

@@ -1,0 +1,51 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "title": "Orders Created Total",
+      "type": "timeseries",
+      "targets": [
+        {"expr": "orders_created_total", "legendFormat": "{{product}}"}
+      ],
+      "fieldConfig": {
+        "defaults": {"unit": "short"}
+      },
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0}
+    },
+    {
+      "title": "Orders In Progress",
+      "type": "gauge",
+      "targets": [
+        {"expr": "orders_in_progress"}
+      ],
+      "fieldConfig": {
+        "defaults": {"unit": "short", "min": 0, "max": 100}
+      },
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0}
+    },
+    {
+      "title": "Order Processing Duration",
+      "type": "timeseries",
+      "targets": [
+        {"expr": "rate(order_processing_seconds_sum[5m]) / rate(order_processing_seconds_count[5m])", "legendFormat": "avg"}
+      ],
+      "fieldConfig": {
+        "defaults": {"unit": "s"}
+      },
+      "gridPos": {"h": 8, "w": 24, "x": 0, "y": 8}
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "tags": ["python", "observability"],
+  "templating": {"list": []},
+  "time": {"from": "now-1h", "to": "now"},
+  "title": "Python Observability Dashboard",
+  "uid": "python-observability",
+  "version": 1
+}

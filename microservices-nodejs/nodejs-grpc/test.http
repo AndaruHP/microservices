@@ -1,0 +1,35 @@
+### Variables
+@host = http://localhost:8083
+
+### Create order via REST → gRPC
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{
+  "customer": "alice",
+  "item": "laptop",
+  "quantity": 2
+}
+
+### Create another order
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{
+  "customer": "bob",
+  "item": "keyboard"
+}
+
+### Get orders by customer
+GET {{host}}/api/orders/alice
+
+### Health check
+GET {{host}}/health
+
+### Run instructions:
+### 1. Install deps: npm install
+### 2. Start service: npm start
+### 3. Run this file in VS Code with REST Client extension
+###
+### Note: gRPC calls go through REST gateway on port 8083
+### Direct gRPC runs on port 9090

@@ -1,0 +1,14 @@
+### Go SSE API Tests
+### Run: go run . (server starts on :8085)
+
+### Stream all events (SSE - will keep connection open)
+GET http://localhost:8085/stream/events
+
+### Stream filtered events by type (SSE)
+GET http://localhost:8085/stream/events/order
+
+### Get all events history
+GET http://localhost:8085/events
+
+### Get event count
+GET http://localhost:8085/events/count

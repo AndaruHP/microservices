@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package order;
+
+service OrderService {
+  rpc CreateOrder (OrderRequest) returns (OrderResponse);
+  rpc GetOrdersByCustomer (CustomerRequest) returns (stream OrderResponse);
+  rpc BatchCreateOrders (stream OrderRequest) returns (BatchResponse);
+  rpc Chat (stream ChatMessage) returns (stream ChatMessage);
+}
+
+message OrderRequest {
+  string customer = 1;
+  string item = 2;
+  int32 quantity = 3;
+}
+
+message OrderResponse {
+  string order_id = 1;
+  string customer = 2;
+  string item = 3;
+  int32 quantity = 4;
+  string status = 5;
+}
+
+message CustomerRequest {
+  string customer = 1;
+}
+
+message BatchResponse {
+  int32 total_created = 1;
+  repeated string order_ids = 2;
+}
+
+message ChatMessage {
+  string sender = 1;
+  string text = 2;
+  int64 timestamp = 3;
+}

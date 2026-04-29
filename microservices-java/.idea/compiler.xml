@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="spring-boot-api-gateway" />
+        <module name="spring-boot-cqrs" />
+        <module name="shared-library" />
+        <module name="spring-boot-resilience4j" />
+        <module name="spring-boot-kafka" />
+        <module name="spring-boot-testcontainers" />
+        <module name="spring-boot-reactive" />
+        <module name="inventory-service" />
+        <module name="spring-boot-rabbitmq" />
+        <module name="gateway-service" />
+        <module name="spring-boot-observability" />
+        <module name="spring-boot-sse" />
+        <module name="spring-boot-tracing" />
+        <module name="order-service" />
+        <module name="spring-boot-websocket" />
+        <module name="spring-boot-graphql" />
+      </profile>
+      <profile name="Annotation profile for spring-boot-redis-advanced" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.32/lombok-1.18.32.jar" />
+        </processorPath>
+        <module name="spring-boot-redis-advanced" />
+        <module name="spring-boot-saga" />
+        <module name="spring-boot-grpc" />
+      </profile>
+    </annotationProcessing>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="gateway-service" options="-parameters" />
+      <module name="inventory-service" options="-parameters" />
+      <module name="order-service" options="-parameters" />
+      <module name="shared-library" options="-parameters" />
+      <module name="spring-boot-api-gateway" options="-parameters" />
+      <module name="spring-boot-cqrs" options="-parameters" />
+      <module name="spring-boot-graphql" options="-parameters" />
+      <module name="spring-boot-grpc" options="-parameters" />
+      <module name="spring-boot-kafka" options="-parameters" />
+      <module name="spring-boot-observability" options="-parameters" />
+      <module name="spring-boot-rabbitmq" options="-parameters" />
+      <module name="spring-boot-reactive" options="-parameters" />
+      <module name="spring-boot-redis-advanced" options="-parameters" />
+      <module name="spring-boot-resilience4j" options="-parameters" />
+      <module name="spring-boot-saga" options="-parameters" />
+      <module name="spring-boot-sse" options="-parameters" />
+      <module name="spring-boot-testcontainers" options="-parameters" />
+      <module name="spring-boot-tracing" options="-parameters" />
+      <module name="spring-boot-websocket" options="-parameters" />
+    </option>
+  </component>
+</project>

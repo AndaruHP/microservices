@@ -1,0 +1,23 @@
+### Variables
+@baseUrl = http://localhost:8092
+
+### Create Order
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "customerName": "John Doe",
+  "product": "Laptop",
+  "quantity": 1,
+  "price": 999.99
+}
+
+### Get Order by ID
+GET {{baseUrl}}/orders/1
+
+### Run Instructions:
+# 1. Start Jaeger: npm run docker:up
+# 2. Start the service: npm start
+# 3. Access Jaeger UI: http://localhost:16686
+# 4. Create orders and view traces in Jaeger
+# 5. Select "nodejs-tracing-order-service" in the Jaeger UI to see spans

@@ -1,0 +1,76 @@
+### ============================================================
+### Spring Boot + RabbitMQ - API Test File
+### ============================================================
+### HOW TO RUN:
+### 1. Start infrastructure: docker-compose up -d
+###    (starts RabbitMQ with Management UI on :15672)
+###    - Management UI: http://localhost:15672
+###    - Default credentials: guest / guest
+### 2. Run the Spring Boot app: mvn spring-boot:run
+### 3. Use your IDE's HTTP Client to execute requests below
+###    - VS Code: Install "REST Client" extension, click "Send Request"
+###    - IntelliJ: Built-in HTTP Client, click the green play button
+### ============================================================
+
+@baseUrl = http://localhost:8081
+@contentType = application/json
+
+### ============================================================
+### Health Check
+### ============================================================
+
+# Verify the application is running
+GET {{baseUrl}}/actuator/health
+Accept: {{contentType}}
+
+### ============================================================
+### Messages API
+### ============================================================
+
+# Send a message to RabbitMQ queue
+# The message will be published and consumed asynchronously
+POST {{baseUrl}}/messages
+Content-Type: {{contentType}}
+
+{
+  "content": "test order"
+}
+
+###
+
+# Send another message
+POST {{baseUrl}}/messages
+Content-Type: {{contentType}}
+
+{
+  "content": "hello rabbitmq"
+}
+
+###
+
+# Send a notification message
+POST {{baseUrl}}/messages
+Content-Type: {{contentType}}
+
+{
+  "content": "order #12345 confirmed"
+}
+
+### ============================================================
+### RabbitMQ Management UI (informational)
+### ============================================================
+
+# Open RabbitMQ Management in browser to inspect queues/exchanges
+# URL: http://localhost:15672
+# Credentials: guest / guest
+# @no-encode
+
+### ============================================================
+### RabbitMQ Info (if actuator is enabled)
+### ============================================================
+
+# Check RabbitMQ broker connectivity
+GET {{baseUrl}}/actuator/health
+Accept: {{contentType}}
+
+###

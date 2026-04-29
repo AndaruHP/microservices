@@ -1,0 +1,13 @@
+source "https://rubygems.org"
+
+gem "sinatra"
+gem "puma"
+gem "graphql"
+gem "graphql-client"
+gem "rack-cors"
+gem "webrick"
+
+group :development, :test do
+  gem "rspec"
+  gem "rack-test"
+end

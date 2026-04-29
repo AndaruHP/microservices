@@ -1,0 +1,29 @@
+### Go API Gateway Tests
+### Run: go run . (gateway starts on :8080)
+
+### Health check
+GET http://localhost:8080/health
+
+### Route to Orders service (requires backend on :8081)
+GET http://localhost:8080/api/orders
+
+### Route to Users service (requires backend on :8082)
+GET http://localhost:8080/api/users
+
+### Route to Products service (requires backend on :8083)
+GET http://localhost:8080/api/products
+
+### POST to Orders
+POST http://localhost:8080/api/orders
+Content-Type: application/json
+
+{"item": "laptop", "qty": 1}
+
+### PUT to Users
+PUT http://localhost:8080/api/users/1
+Content-Type: application/json
+
+{"name": "John Doe"}
+
+### DELETE from Products
+DELETE http://localhost:8080/api/products/1

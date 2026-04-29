@@ -1,0 +1,12 @@
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.iml
+.idea/
+*.iws
+*.ipr
+.vscode/
+.DS_Store
+.env

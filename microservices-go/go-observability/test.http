@@ -1,0 +1,61 @@
+### Go Observability Service
+### Port: 8091
+### Run: go run .
+
+### Health Check
+GET http://localhost:8091/actuator/health
+
+### Readiness Check
+GET http://localhost:8091/actuator/readiness
+
+### Liveness Check
+GET http://localhost:8091/actuator/liveness
+
+### Create Order
+POST http://localhost:8091/orders
+Content-Type: application/json
+
+{
+  "customer": "John Doe",
+  "product": "Widget A",
+  "quantity": 5
+}
+
+### Get Order by ID
+GET http://localhost:8091/orders/ord-1234567890
+
+### Get Order Count
+GET http://localhost:8091/orders/count
+
+### Prometheus Metrics
+GET http://localhost:8091/metrics
+
+### Prometheus Metrics (filtered)
+# GET http://localhost:8091/metrics
+# Filter: orders_created_total, http_requests_total
+
+### Create Another Order
+POST http://localhost:8091/orders
+Content-Type: application/json
+
+{
+  "customer": "Jane Smith",
+  "product": "Widget B",
+  "quantity": 10
+}
+
+### Get Order Count After Multiple Orders
+GET http://localhost:8091/orders/count
+
+### Prometheus Dashboard
+# Open http://localhost:9090 to access Prometheus UI
+# Query examples:
+#   orders_created_total
+#   orders_current_total
+#   rate(http_requests_total[1m])
+#   histogram_quantile(0.95, rate(order_creation_duration_seconds_bucket[5m]))
+
+### Grafana Dashboard
+# Open http://localhost:3000 (admin/admin)
+# Add Prometheus datasource: http://prometheus:9090
+# Import grafana-dashboard.json

@@ -1,0 +1,65 @@
+### Variables
+@baseUrl = http://localhost:8083
+@contentType = application/json
+
+###
+### Run Instructions:
+### 1. Run the service: go run .
+### 2. gRPC server runs on port 9090
+### 3. REST gateway runs on port 8083
+### 4. Execute the REST requests below
+###
+### For gRPC testing, use grpcurl:
+###   grpcurl -plaintext -d '{"customer":"alice","item":"laptop","quantity":1,"price":999.99}' localhost:9090 order.OrderService/CreateOrder
+###   grpcurl -plaintext -d '{"customer":"alice"}' localhost:9090 order.OrderService/GetOrders
+###
+
+### Create an order via REST
+POST {{baseUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "customer": "alice",
+  "item": "laptop",
+  "quantity": 1,
+  "price": 999.99
+}
+
+### Create another order
+POST {{baseUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "customer": "alice",
+  "item": "keyboard",
+  "quantity": 2,
+  "price": 149.99
+}
+
+### Create order for different customer
+POST {{baseUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "customer": "bob",
+  "item": "mouse",
+  "quantity": 3,
+  "price": 49.99
+}
+
+### Get orders by customer
+GET {{baseUrl}}/api/orders/alice
+
+### Get orders for different customer
+GET {{baseUrl}}/api/orders/bob
+
+### Get orders for non-existent customer
+GET {{baseUrl}}/api/orders/charlie
+
+### Send invalid request
+POST {{baseUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "wrong_field": "test"
+}

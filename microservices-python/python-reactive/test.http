@@ -1,0 +1,52 @@
+### Variables
+@baseUrl = http://localhost:8090
+@contentType = application/json
+
+### Create a user
+POST {{baseUrl}}/users
+Content-Type: {{contentType}}
+
+{
+  "name": "John Doe",
+  "email": "john@example.com"
+}
+
+### Get all users
+GET {{baseUrl}}/users
+
+### Update a user (replace ID)
+PUT {{baseUrl}}/users/1
+Content-Type: {{contentType}}
+
+{
+  "name": "John Updated"
+}
+
+### Delete a user (replace ID)
+DELETE {{baseUrl}}/users/1
+
+### Search users
+GET {{baseUrl}}/users/search?q=john
+
+### Stream users (NDJSON)
+GET {{baseUrl}}/users/stream
+
+### Get user count
+GET {{baseUrl}}/users/count
+
+### Bulk create users
+POST {{baseUrl}}/users/bulk
+Content-Type: {{contentType}}
+
+{
+  "users": [
+    {"name": "Alice", "email": "alice@example.com"},
+    {"name": "Bob", "email": "bob@example.com"}
+  ]
+}
+
+### Run instructions:
+# 1. docker compose up -d
+# 2. pip install -r requirements.txt
+# 3. uvicorn main:app --port 8090
+# 4. Send requests above using VS Code REST Client or similar tool

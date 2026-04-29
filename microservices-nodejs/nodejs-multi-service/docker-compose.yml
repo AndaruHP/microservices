@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  order-service:
+    build: ./packages/order-service
+    ports:
+      - "8094:8094"
+    environment:
+      - SERVICE_NAME=order-service
+    networks:
+      - microservices
+
+  inventory-service:
+    build: ./packages/inventory-service
+    ports:
+      - "8095:8095"
+    environment:
+      - SERVICE_NAME=inventory-service
+    networks:
+      - microservices
+
+  gateway:
+    build: ./packages/gateway
+    ports:
+      - "8096:8096"
+    environment:
+      - SERVICE_NAME=gateway
+    depends_on:
+      - order-service
+      - inventory-service
+    networks:
+      - microservices
+
+networks:
+  microservices:
+    driver: bridge
